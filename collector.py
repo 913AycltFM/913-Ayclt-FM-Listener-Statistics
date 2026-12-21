@@ -16,7 +16,6 @@ STATIONS = {
     "hd2": {"name": "91.3 Ayclt FM HD2", "shortcode": "91.3_ayclt_fm_hd2"},
     "hd3": {"name": "91.3 Ayclt FM HD3", "shortcode": "91.3_ayclt_fm_hd3"},
     "hd4": {"name": "91.3 Ayclt FM HD4", "shortcode": "91.3_ayclt_fm_hd4"},
-    "gaming": {"name": "Gaming Central Radio", "shortcode": "gaming_central_radio"},
 }
 DATA_FILE = Path("data/metrics.json")
 RETENTION_DAYS = 30
