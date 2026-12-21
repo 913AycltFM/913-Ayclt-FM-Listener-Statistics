@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "last_updated": null,
+  "stations": {
+    "main": {"name": "91.3 Ayclt FM", "shortcode": "91.3_ayclt_fm"},
+    "hd2": {"name": "91.3 Ayclt FM HD2", "shortcode": "91.3_ayclt_fm_hd2"},
+    "hd3": {"name": "91.3 Ayclt FM HD3", "shortcode": "91.3_ayclt_fm_hd3"},
+    "hd4": {"name": "91.3 Ayclt FM HD4", "shortcode": "91.3_ayclt_fm_hd4"}
+  },
+  "samples": []
+}
