@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated": "2026-12-21T23:02:55Z",
+  "last_updated": "2026-12-21T23:05:03Z",
   "stations": {
     "main": {
       "name": "91.3 Ayclt FM",
@@ -534,6 +534,43 @@
           "current": 4,
           "unique": 4,
           "total": 4,
+          "source": "azuracast"
+        },
+        "hd4": {
+          "station": "hd4",
+          "name": "91.3 Ayclt FM HD4",
+          "current": 4,
+          "unique": 4,
+          "total": 4,
+          "source": "azuracast"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-21T23:05:03Z",
+      "stations": {
+        "main": {
+          "station": "main",
+          "name": "91.3 Ayclt FM",
+          "current": 10,
+          "unique": 7,
+          "total": 10,
+          "source": "azuracast"
+        },
+        "hd2": {
+          "station": "hd2",
+          "name": "91.3 Ayclt FM HD2",
+          "current": 3,
+          "unique": 3,
+          "total": 3,
+          "source": "azuracast"
+        },
+        "hd3": {
+          "station": "hd3",
+          "name": "91.3 Ayclt FM HD3",
+          "current": 3,
+          "unique": 3,
+          "total": 3,
           "source": "azuracast"
         },
         "hd4": {
