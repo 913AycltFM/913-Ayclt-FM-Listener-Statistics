@@ -43,7 +43,11 @@ main{padding:34px clamp(18px,4vw,56px);max-width:1600px;width:100%;margin:auto}.
 <script>
 const KEYS=["main","hd2","hd3","hd4"];
 const COLORS=["#35d7f2","#9274ff","#4ce0a1","#f17fc5"];
-let db={samples:[],stations:{}};\nlet liveNow={};\nlet liveUpdated=null;\nconst API="https://radio.913aycltfm.com/api/nowplaying/";\nconst SHORTCODES={main:"91.3_ayclt_fm",hd2:"91.3_ayclt_fm_hd2",hd3:"91.3_ayclt_fm_hd3",hd4:"91.3_ayclt_fm_hd4"};
+let db={samples:[],stations:{}};
+let liveNow={};
+let liveUpdated=null;
+const API="https://radio.913aycltfm.com/api/nowplaying/";
+const SHORTCODES={main:"91.3_ayclt_fm",hd2:"91.3_ayclt_fm_hd2",hd3:"91.3_ayclt_fm_hd3",hd4:"91.3_ayclt_fm_hd4"};
 const $=id=>document.getElementById(id);
 const n=v=>Number(v||0).toLocaleString();
 function localDay(iso){return new Date(iso).toLocaleDateString("en-CA",{timeZone:"America/Chicago"});}
