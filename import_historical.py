@@ -25,6 +25,7 @@ STATIONS = {
     "hd2": "91.3_ayclt_fm_hd2",
     "hd3": "91.3_ayclt_fm_hd3",
     "hd4": "91.3_ayclt_fm_hd4",
+    "gaming": "gaming_central_radio",
 }
 
 
