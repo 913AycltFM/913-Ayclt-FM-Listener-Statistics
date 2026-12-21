@@ -39,3 +39,17 @@ Run `python -m http.server 8080` from the repository root and visit `http://loca
 ## Data retention
 
 The workflow keeps the most recent 90 days of samples in the JSON history file. Each successful run commits updated data to `main` and publishes the dashboard.
+
+## Import older AzuraCast reports
+
+A separate **Import AzuraCast historical reports** workflow can retrieve the historical chart report available from your AzuraCast installation:
+
+1. Confirm the repository secret `AZURACAST_API_KEY` is set under Settings → Secrets and variables → Actions.
+2. Open the repository's **Actions** tab.
+3. Select **Import AzuraCast historical reports**.
+4. Choose **Run workflow** on the `main` branch.
+
+The importer resolves each station's AzuraCast station ID from its public Now Playing response, then requests the authenticated `/api/station/{id}/reports/overview/charts` report. It stores the original responses in `data/historical_reports.json` and never converts report aggregates into fabricated five-minute samples.
+
+AzuraCast identifies these report endpoints as internal APIs, so availability and response formats can vary by installation/version. The first import is a compatibility check: review the workflow log for each station's response shape. The raw report data is preserved separately from the five-minute sample history. Reports can only provide data AzuraCast still retains; they cannot recreate historical snapshots that were never recorded.
+
