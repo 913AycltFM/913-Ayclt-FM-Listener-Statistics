@@ -1,6 +1,11 @@
 name: Import AzuraCast historical reports
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "import_historical.py"
+      - ".github/workflows/import-history.yml"
   workflow_dispatch:
 
 permissions:
