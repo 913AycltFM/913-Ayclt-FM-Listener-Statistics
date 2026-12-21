@@ -18,12 +18,12 @@ main{padding:34px clamp(18px,4vw,56px);max-width:1600px;width:100%;margin:auto}.
 <div class="shell">
 
 <main>
- <header class="top" id="overview"><div><div class="eyebrow">BROADCAST PERFORMANCE</div><h1>Listener Overview</h1><div class="sub">Your stations, in real time and over time.</div></div><div class="actions"><span class="status" id="status"><i class="dot"></i>Connecting</span><button id="refresh">↻ Refresh</button></div></header>
+ <header class="top" id="overview"><div><div class="eyebrow">Broadcast Performance For 91.3 Ayclt FM</div><h1>Listener Overview</h1><div class="sub">Your stations, in real time and over time.</div></div><div class="actions"><span class="status" id="status"><i class="dot"></i>Connecting</span><button id="refresh">↻ Refresh</button></div></header>
  <section class="cards">
-  <article class="card"><div class="cardtop">LIVE LISTENERS <span class="cardicon">◉</span></div><div class="metric" id="live">—</div><div class="hint">Across all stations right now</div></article>
-  <article class="card"><div class="cardtop">TODAY'S PEAK <span class="cardicon">⌁</span></div><div class="metric" id="peak">—</div><div class="hint">Highest concurrent sample today</div></article>
-  <article class="card"><div class="cardtop">DAILY AVERAGE <span class="cardicon">◷</span></div><div class="metric" id="average">—</div><div class="hint">Average concurrent listeners</div></article>
-  <article class="card"><div class="cardtop">LISTENER OBSERVATIONS <span class="cardicon">▥</span></div><div class="metric" id="observations">—</div><div class="hint">Sum of listener counts in today's samples</div></article>
+  <article class="card"><div class="cardtop">Live Listeners <span class="cardicon">◉</span></div><div class="metric" id="live">—</div><div class="hint">Across all stations right now</div></article>
+  <article class="card"><div class="cardtop">Today's peak <span class="cardicon">⌁</span></div><div class="metric" id="peak">—</div><div class="hint">Highest concurrent sample today</div></article>
+  <article class="card"><div class="cardtop">Daily Average <span class="cardicon">◷</span></div><div class="metric" id="average">—</div><div class="hint">Average concurrent listeners</div></article>
+  <article class="card"><div class="cardtop">Listener Observations <span class="cardicon">▥</span></div><div class="metric" id="observations">—</div><div class="hint">Sum of listener counts in today's samples</div></article>
  </section>
  <section class="layout">
   <article class="panel"><div class="panelhead"><div><h2>Listener activity</h2><p id="chartcaption">Live samples · today</p></div><select id="range"><option value="today">Today</option><option value="7">7 days</option><option value="30">30 days</option></select></div><div class="chartwrap"><canvas id="chart"></canvas></div></article>
