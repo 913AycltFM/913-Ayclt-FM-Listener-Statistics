@@ -1,6 +1,6 @@
 # 91.3 Ayclt FM Listener Statistics
 
-A lightweight listener analytics dashboard for the 91.3 Ayclt FM stations and Gaming Central Radio.
+A lightweight listener analytics dashboard for the four 91.3 Ayclt FM AzuraCast stations.
 
 ## Stations
 
@@ -8,7 +8,6 @@ A lightweight listener analytics dashboard for the 91.3 Ayclt FM stations and Ga
 - HD2 — `91.3_ayclt_fm_hd2`
 - HD3 — `91.3_ayclt_fm_hd3`
 - HD4 — `91.3_ayclt_fm_hd4`
-- Gaming Central Radio — `gaming_central_radio`
 
 ## What it measures
 
