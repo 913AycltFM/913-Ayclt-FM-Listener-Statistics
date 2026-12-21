@@ -38,7 +38,7 @@ Run `python -m http.server 8080` from the repository root and visit `http://loca
 
 ## Data retention
 
-The workflow keeps the most recent 90 days of samples in the JSON history file. Each successful run commits updated data to `main` and publishes the dashboard.
+The workflow keeps up to the most recent 30 days of listener samples in the JSON history file. Older samples are removed during the next successful collection. Each successful run commits updated data to `main` and publishes the dashboard.
 
 ## Import older AzuraCast reports
 
