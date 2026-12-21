@@ -18,7 +18,7 @@ STATIONS = {
     "hd4": {"name": "91.3 Ayclt FM HD4", "shortcode": "91.3_ayclt_fm_hd4"},
 }
 DATA_FILE = Path("data/metrics.json")
-RETENTION_DAYS = 90
+RETENTION_DAYS = 30
 
 
 def fetch_station(key: str, config: dict) -> dict:
