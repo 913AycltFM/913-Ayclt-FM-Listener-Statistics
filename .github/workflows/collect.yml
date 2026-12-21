@@ -17,6 +17,8 @@ concurrency:
 jobs:
   collect-and-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
     steps:
       - name: Check out main
         uses: actions/checkout@v4
