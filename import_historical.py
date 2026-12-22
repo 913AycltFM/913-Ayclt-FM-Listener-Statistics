@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Import AzuraCast's historical overview reports without fabricating samples.
+"""Import historical station overview reports without fabricating samples.
 
-The reports endpoint is an AzuraCast internal API. Preserve its response as
+The reports endpoint is an internal station-service API. Preserve its response as
 reported so the dashboard can normalize the exact schema returned by this
 installation in a later step.
 """
@@ -51,15 +51,15 @@ def station_id(shortcode: str) -> str:
 
 def main() -> int:
     if not API_KEY:
-        print("AZURACAST_API_KEY is not configured; add it as a GitHub Actions secret.", file=sys.stderr)
+        print("The station API key is not configured; add the configured key as a GitHub Actions secret.", file=sys.stderr)
         return 2
 
     end = datetime.now(timezone.utc).isoformat(timespec="seconds")
     imported_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     result = {
         "version": 2,
-        "source": "AzuraCast station statistics reports",
-        "classification": "AzuraCast historical report response; not five-minute listener samples",
+        "source": "Station statistics reports",
+        "classification": "Historical station report response; not five-minute listener samples",
         "requested_range": {"start": START, "end": end},
         "imported_at": imported_at,
         "stations": {},
