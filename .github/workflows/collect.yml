@@ -14,8 +14,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: listener-statistics
@@ -24,8 +22,6 @@ concurrency:
 jobs:
   collect-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -60,15 +56,3 @@ jobs:
           else
             echo "No data changes to commit."
           fi
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload dashboard
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-      - name: Deploy dashboard
-        id: deployment
-        uses: actions/deploy-pages@v4
