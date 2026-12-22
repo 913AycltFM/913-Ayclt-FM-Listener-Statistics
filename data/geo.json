@@ -1,48 +1,86 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-22T05:11:13Z",
-  "source": "AzuraCast authenticated listeners API; country-level aggregates",
+  "version": 2,
+  "updated_at": "2026-12-22T05:18:50Z",
+  "source": "AzuraCast authenticated listeners API; per-connection approximate GeoIP",
   "status": "available",
-  "countries": [
+  "listeners": [
     {
-      "country": "US",
-      "count": 8,
-      "stations": {
-        "main": 3,
-        "hd2": 2,
-        "hd3": 2,
-        "hd4": 1
-      }
-    },
-    {
-      "country": "CA",
-      "count": 1,
-      "stations": {
-        "main": 0,
-        "hd2": 0,
-        "hd3": 0,
-        "hd4": 1
-      }
-    },
-    {
-      "country": "DE",
-      "count": 1,
-      "stations": {
-        "main": 0,
-        "hd2": 1,
-        "hd3": 0,
-        "hd4": 0
-      }
-    },
-    {
+      "station": "main",
       "country": "ES",
-      "count": 1,
-      "stations": {
-        "main": 1,
-        "hd2": 0,
-        "hd3": 0,
-        "hd4": 0
-      }
+      "lat": 40.4,
+      "lon": -3.7
+    },
+    {
+      "station": "main",
+      "country": "US",
+      "lat": 38.9,
+      "lon": -77.0
+    },
+    {
+      "station": "main",
+      "country": "US",
+      "lat": 34.1,
+      "lon": -118.2
+    },
+    {
+      "station": "main",
+      "country": "US",
+      "lat": 45.8,
+      "lon": -119.7
+    },
+    {
+      "station": "main",
+      "country": "US",
+      "lat": 38.9,
+      "lon": -77.0
+    },
+    {
+      "station": "main",
+      "country": "DE",
+      "lat": 51.3,
+      "lon": 9.5
+    },
+    {
+      "station": "hd2",
+      "country": "US",
+      "lat": 38.9,
+      "lon": -77.0
+    },
+    {
+      "station": "hd2",
+      "country": "US",
+      "lat": 34.1,
+      "lon": -118.2
+    },
+    {
+      "station": "hd3",
+      "country": "US",
+      "lat": 38.9,
+      "lon": -77.0
+    },
+    {
+      "station": "hd3",
+      "country": "US",
+      "lat": 37.8,
+      "lon": -97.8
+    },
+    {
+      "station": "hd3",
+      "country": "DE",
+      "lat": 50.5,
+      "lon": 12.4
+    },
+    {
+      "station": "hd4",
+      "country": "US",
+      "lat": 38.9,
+      "lon": -77.0
+    },
+    {
+      "station": "hd4",
+      "country": "CA",
+      "lat": 45.5,
+      "lon": -73.6
     }
   ],
   "station_status": {
