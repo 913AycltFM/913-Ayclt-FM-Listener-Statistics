@@ -4,9 +4,9 @@
   "classification": "Historical station report response; not five-minute listener samples",
   "requested_range": {
     "start": "2018-12-26T00:00:00-06:00",
-    "end": "2026-12-22T17:24:59+00:00"
+    "end": "2026-12-22T18:02:10+00:00"
   },
-  "imported_at": "2026-12-22T17:24:59Z",
+  "imported_at": "2026-12-22T18:02:10Z",
   "stations": {
     "main": {
       "shortcode": "91.3_ayclt_fm",
@@ -678,7 +678,7 @@
                     7.22,
                     6.53,
                     6.15,
-                    6.98,
+                    6.51,
                     7.32,
                     7.8,
                     7.1,
@@ -784,7 +784,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "6.98 Listeners"
+                      "value": "6.51 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -1050,7 +1050,7 @@
                     3.02,
                     2.71,
                     3.17,
-                    8.27,
+                    5.51,
                     8.84,
                     8.76,
                     8.23,
@@ -1156,7 +1156,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "8.27 Listeners"
+                      "value": "5.51 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -2310,7 +2310,7 @@
                 "isrc": "",
                 "lyrics": ""
               },
-              "num_plays": 114
+              "num_plays": 115
             },
             {
               "song": {
@@ -2453,11 +2453,11 @@
           "all": [
             {
               "label": "Less than Thirty Seconds",
-              "value": 836
+              "value": 835
             },
             {
               "label": "Thirty Seconds to One Minute",
-              "value": 495
+              "value": 496
             },
             {
               "label": "One Minute to Five Minutes",
@@ -2500,8 +2500,8 @@
                 "label": "Listeners",
                 "data": [
                   1237,
-                  836,
-                  495,
+                  835,
+                  496,
                   422,
                   315,
                   219,
@@ -2522,12 +2522,12 @@
                   {
                     "label": "Less than Thirty Seconds",
                     "type": "string",
-                    "value": "836 Listeners"
+                    "value": "835 Listeners"
                   },
                   {
                     "label": "Thirty Seconds to One Minute",
                     "type": "string",
-                    "value": "495 Listeners"
+                    "value": "496 Listeners"
                   },
                   {
                     "label": "More than Two Hours",
@@ -2564,7 +2564,7 @@
             {
               "stream_id": "local_1",
               "listeners": 128,
-              "connected_seconds": "125708037.339973",
+              "connected_seconds": "125708204.797804",
               "stream": "91.3 Ayclt FM (320kbps MP3)"
             },
             {
@@ -2594,7 +2594,7 @@
             {
               "stream_id": "local_14",
               "listeners": 221,
-              "connected_seconds": "156385017.058625",
+              "connected_seconds": "156385034.538030",
               "stream": "OnlineRadioBox (320kbps MP3)"
             },
             {
@@ -2612,7 +2612,7 @@
             {
               "stream_id": "local_17",
               "listeners": 196,
-              "connected_seconds": "123038049.024961",
+              "connected_seconds": "123038080.992945",
               "stream": "Bluesky (320kbps MP3)"
             },
             {
@@ -2642,7 +2642,7 @@
             {
               "stream_id": "local_7",
               "listeners": 749,
-              "connected_seconds": "231902414.083515",
+              "connected_seconds": "231902429.635028",
               "stream": "Radio Garden (320kbps MP3)"
             },
             {
@@ -2666,7 +2666,7 @@
             {
               "stream_id": "local_9",
               "listeners": 810,
-              "connected_seconds": "236847692.519458",
+              "connected_seconds": "236847873.775884",
               "stream": "RadioReg (320kbps MP3)"
             }
           ],
@@ -2776,13 +2776,13 @@
                 "label": "Connected Seconds",
                 "data": [
                   646113550,
-                  236847692,
-                  231902414,
+                  236847873,
+                  231902429,
                   168065565,
-                  156385017,
+                  156385034,
                   128003672,
-                  125708037,
-                  123038049,
+                  125708204,
+                  123038080,
                   121994146,
                   121683496
                 ]
@@ -2800,12 +2800,12 @@
                   {
                     "label": "RadioReg (320kbps MP3)",
                     "type": "string",
-                    "value": "236847692.519458 Connected Seconds"
+                    "value": "236847873.775884 Connected Seconds"
                   },
                   {
                     "label": "Radio Garden (320kbps MP3)",
                     "type": "string",
-                    "value": "231902414.083515 Connected Seconds"
+                    "value": "231902429.635028 Connected Seconds"
                   },
                   {
                     "label": "Discord (320kbps MP3)",
@@ -2815,7 +2815,7 @@
                   {
                     "label": "OnlineRadioBox (320kbps MP3)",
                     "type": "string",
-                    "value": "156385017.058625 Connected Seconds"
+                    "value": "156385034.538030 Connected Seconds"
                   },
                   {
                     "label": "TuneIn Radio (320kbps MP3)",
@@ -2825,12 +2825,12 @@
                   {
                     "label": "91.3 Ayclt FM (320kbps MP3)",
                     "type": "string",
-                    "value": "125708037.339973 Connected Seconds"
+                    "value": "125708204.797804 Connected Seconds"
                   },
                   {
                     "label": "Bluesky (320kbps MP3)",
                     "type": "string",
-                    "value": "123038049.024961 Connected Seconds"
+                    "value": "123038080.992945 Connected Seconds"
                   },
                   {
                     "label": "OneStop Radio (320kbps MP3)",
@@ -2852,7 +2852,7 @@
             {
               "client_raw": "bot",
               "listeners": 187,
-              "connected_seconds": "31868317.561062",
+              "connected_seconds": "31868477.941341",
               "client": "Bot/Crawler"
             },
             {
@@ -2870,7 +2870,7 @@
             {
               "client_raw": "non_browser",
               "listeners": 1814,
-              "connected_seconds": "2432029940.200901",
+              "connected_seconds": "2432030193.533781",
               "client": "Non-Browser"
             }
           ],
@@ -2931,9 +2931,9 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  2432029940,
+                  2432030193,
                   411136838,
-                  31868317,
+                  31868477,
                   5978065
                 ]
               }
@@ -2945,7 +2945,7 @@
                   {
                     "label": "Non-Browser",
                     "type": "string",
-                    "value": "2432029940.200901 Connected Seconds"
+                    "value": "2432030193.533781 Connected Seconds"
                   },
                   {
                     "label": "Mobile Device",
@@ -2955,7 +2955,7 @@
                   {
                     "label": "Bot/Crawler",
                     "type": "string",
-                    "value": "31868317.561062 Connected Seconds"
+                    "value": "31868477.941341 Connected Seconds"
                   },
                   {
                     "label": "Desktop Browser",
@@ -3265,7 +3265,7 @@
             {
               "country_code": "DE",
               "listeners": 376,
-              "connected_seconds": "30933964.890628",
+              "connected_seconds": "30934112.091019",
               "country": "Germany"
             },
             {
@@ -3301,13 +3301,13 @@
             {
               "country_code": "FI",
               "listeners": 28,
-              "connected_seconds": "1160498.903827",
+              "connected_seconds": "1160627.316122",
               "country": "Finland"
             },
             {
               "country_code": "FR",
               "listeners": 144,
-              "connected_seconds": "1323527.515547",
+              "connected_seconds": "1323632.514060",
               "country": "France"
             },
             {
@@ -3571,7 +3571,7 @@
             {
               "country_code": "SE",
               "listeners": 24,
-              "connected_seconds": "490473.152023",
+              "connected_seconds": "490490.702470",
               "country": "Sweden"
             },
             {
@@ -3631,7 +3631,7 @@
             {
               "country_code": "US",
               "listeners": 1975,
-              "connected_seconds": "2332475006.449694",
+              "connected_seconds": "2332475022.001207",
               "country": "United States"
             },
             {
@@ -3776,12 +3776,12 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  2332475006,
+                  2332475022,
                   83409433,
-                  30933964,
+                  30934112,
                   6592741,
-                  1323527,
-                  1160498,
+                  1323632,
+                  1160627,
                   884869,
                   864133,
                   789247,
@@ -3796,7 +3796,7 @@
                   {
                     "label": "United States",
                     "type": "string",
-                    "value": "2332475006.449694 Connected Seconds"
+                    "value": "2332475022.001207 Connected Seconds"
                   },
                   {
                     "label": "Spain",
@@ -3806,7 +3806,7 @@
                   {
                     "label": "Germany",
                     "type": "string",
-                    "value": "30933964.890628 Connected Seconds"
+                    "value": "30934112.091019 Connected Seconds"
                   },
                   {
                     "label": "Italy",
@@ -3816,12 +3816,12 @@
                   {
                     "label": "France",
                     "type": "string",
-                    "value": "1323527.515547 Connected Seconds"
+                    "value": "1323632.514060 Connected Seconds"
                   },
                   {
                     "label": "Finland",
                     "type": "string",
-                    "value": "1160498.903827 Connected Seconds"
+                    "value": "1160627.316122 Connected Seconds"
                   },
                   {
                     "label": "Brazil",
@@ -4515,7 +4515,7 @@
                   7.22,
                   6.53,
                   6.15,
-                  6.98,
+                  6.51,
                   7.32,
                   7.8,
                   7.1,
@@ -4621,7 +4621,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "6.98 Listeners"
+                    "value": "6.51 Listeners"
                   },
                   {
                     "label": "19:00",
@@ -4887,7 +4887,7 @@
                   3.02,
                   2.71,
                   3.17,
-                  8.27,
+                  5.51,
                   8.84,
                   8.76,
                   8.23,
@@ -4993,7 +4993,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "8.27 Listeners"
+                    "value": "5.51 Listeners"
                   },
                   {
                     "label": "19:00",
@@ -6627,7 +6627,7 @@
                     3.74,
                     3.52,
                     3.57,
-                    3.8,
+                    3.55,
                     3.76,
                     3.95,
                     3.98,
@@ -6733,7 +6733,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "3.8 Listeners"
+                      "value": "3.55 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -6999,7 +6999,7 @@
                     1.98,
                     1.86,
                     1.81,
-                    4.16,
+                    2.77,
                     4.11,
                     4,
                     4.47,
@@ -7105,7 +7105,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "4.16 Listeners"
+                      "value": "2.77 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -8259,22 +8259,7 @@
                 "isrc": "",
                 "lyrics": ""
               },
-              "num_plays": 961
-            },
-            {
-              "song": {
-                "id": "f800970951c464345d23487eeb38768a",
-                "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd2/album_art.1794485423.png",
-                "custom_fields": [],
-                "text": "WTRS FM - WTRS FM Dot com It's So EasyYou can Do It",
-                "artist": "WTRS FM",
-                "title": "WTRS FM Dot com It's So EasyYou can Do It",
-                "album": "",
-                "genre": "",
-                "isrc": "",
-                "lyrics": ""
-              },
-              "num_plays": 330
+              "num_plays": 962
             },
             {
               "song": {
@@ -8284,6 +8269,21 @@
                 "text": "WTRS - Rocking With Gary  - Echo - Sue",
                 "artist": "WTRS",
                 "title": "Rocking With Gary  - Echo - Sue",
+                "album": "",
+                "genre": "",
+                "isrc": "",
+                "lyrics": ""
+              },
+              "num_plays": 330
+            },
+            {
+              "song": {
+                "id": "f800970951c464345d23487eeb38768a",
+                "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd2/album_art.1794485423.png",
+                "custom_fields": [],
+                "text": "WTRS FM - WTRS FM Dot com It's So EasyYou can Do It",
+                "artist": "WTRS FM",
+                "title": "WTRS FM Dot com It's So EasyYou can Do It",
                 "album": "",
                 "genre": "",
                 "isrc": "",
@@ -8304,7 +8304,7 @@
                 "isrc": "",
                 "lyrics": ""
               },
-              "num_plays": 293
+              "num_plays": 294
             },
             {
               "song": {
@@ -8353,21 +8353,6 @@
             },
             {
               "song": {
-                "id": "8cf8e516a2916e004b8d4df8b39c5928",
-                "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd2/album_art.1794485423.png",
-                "custom_fields": [],
-                "text": "Pop Evil - Paranoid (Crash & Burn)",
-                "artist": "Pop Evil",
-                "title": "Paranoid (Crash & Burn)",
-                "album": "",
-                "genre": "",
-                "isrc": "",
-                "lyrics": ""
-              },
-              "num_plays": 34
-            },
-            {
-              "song": {
                 "id": "677c17454fc8483a62f929e5c2e0c22e",
                 "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd2/album_art.1794485423.png",
                 "custom_fields": [],
@@ -8383,12 +8368,27 @@
             },
             {
               "song": {
-                "id": "1c90107c419a0e1240afdac78225f94c",
+                "id": "8cf8e516a2916e004b8d4df8b39c5928",
                 "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd2/album_art.1794485423.png",
                 "custom_fields": [],
-                "text": "Pop Evil - Sound Of Glory",
+                "text": "Pop Evil - Paranoid (Crash & Burn)",
                 "artist": "Pop Evil",
-                "title": "Sound Of Glory",
+                "title": "Paranoid (Crash & Burn)",
+                "album": "",
+                "genre": "",
+                "isrc": "",
+                "lyrics": ""
+              },
+              "num_plays": 34
+            },
+            {
+              "song": {
+                "id": "6798eda999fa9fef8c7a4d70da243f8b",
+                "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd2/album_art.1794485423.png",
+                "custom_fields": [],
+                "text": "Citizen Soldier - Numb To Everything",
+                "artist": "Citizen Soldier",
+                "title": "Numb To Everything",
                 "album": "",
                 "genre": "",
                 "isrc": "",
@@ -8402,7 +8402,7 @@
           "all": [
             {
               "label": "Less than Thirty Seconds",
-              "value": 853
+              "value": 854
             },
             {
               "label": "Thirty Seconds to One Minute",
@@ -8410,7 +8410,7 @@
             },
             {
               "label": "One Minute to Five Minutes",
-              "value": 905
+              "value": 906
             },
             {
               "label": "Five Minutes to Ten Minutes",
@@ -8422,11 +8422,11 @@
             },
             {
               "label": "Thirty Minutes to One Hour",
-              "value": 52
+              "value": 53
             },
             {
               "label": "One Hour to Two Hours",
-              "value": 86
+              "value": 87
             },
             {
               "label": "More than Two Hours",
@@ -8448,14 +8448,14 @@
               {
                 "label": "Listeners",
                 "data": [
-                  905,
-                  853,
+                  906,
+                  854,
                   466,
                   230,
                   154,
                   151,
-                  86,
-                  52
+                  87,
+                  53
                 ]
               }
             ],
@@ -8466,12 +8466,12 @@
                   {
                     "label": "One Minute to Five Minutes",
                     "type": "string",
-                    "value": "905 Listeners"
+                    "value": "906 Listeners"
                   },
                   {
                     "label": "Less than Thirty Seconds",
                     "type": "string",
-                    "value": "853 Listeners"
+                    "value": "854 Listeners"
                   },
                   {
                     "label": "Thirty Seconds to One Minute",
@@ -8496,12 +8496,12 @@
                   {
                     "label": "One Hour to Two Hours",
                     "type": "string",
-                    "value": "86 Listeners"
+                    "value": "87 Listeners"
                   },
                   {
                     "label": "Thirty Minutes to One Hour",
                     "type": "string",
-                    "value": "52 Listeners"
+                    "value": "53 Listeners"
                   }
                 ]
               }
@@ -8519,19 +8519,19 @@
             {
               "stream_id": "local_2",
               "listeners": 34,
-              "connected_seconds": "122281116.939060",
+              "connected_seconds": "122281210.436736",
               "stream": "91.3 Ayclt FM HD2 (320kbps MP3)"
             },
             {
               "stream_id": "local_20",
               "listeners": 58,
-              "connected_seconds": "142582263.486591",
+              "connected_seconds": "142584274.551996",
               "stream": "radio.net (320kbps MP3)"
             },
             {
               "stream_id": "local_21",
-              "listeners": 759,
-              "connected_seconds": "234227537.946981",
+              "listeners": 760,
+              "connected_seconds": "234227631.632810",
               "stream": "Radio Garden (320kbps MP3)"
             },
             {
@@ -8543,7 +8543,7 @@
             {
               "stream_id": "local_23",
               "listeners": 8,
-              "connected_seconds": "120414075.789815",
+              "connected_seconds": "120414133.355781",
               "stream": "RadioReg (320kbps MP3)"
             },
             {
@@ -8554,8 +8554,8 @@
             },
             {
               "stream_id": "local_25",
-              "listeners": 1696,
-              "connected_seconds": "126456382.794251",
+              "listeners": 1699,
+              "connected_seconds": "126463251.997809",
               "stream": "TuneIn Radio (320kbps MP3)"
             },
             {
@@ -8636,8 +8636,8 @@
               {
                 "label": "Listeners",
                 "data": [
-                  1696,
-                  759,
+                  1699,
+                  760,
                   153,
                   76,
                   58,
@@ -8656,12 +8656,12 @@
                   {
                     "label": "TuneIn Radio (320kbps MP3)",
                     "type": "string",
-                    "value": "1696 Listeners"
+                    "value": "1699 Listeners"
                   },
                   {
                     "label": "Radio Garden (320kbps MP3)",
                     "type": "string",
-                    "value": "759 Listeners"
+                    "value": "760 Listeners"
                   },
                   {
                     "label": "Bluesky (320kbps MP3)",
@@ -8724,16 +8724,16 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  234227537,
+                  234227631,
                   169107392,
                   157606691,
-                  142582263,
-                  126456382,
-                  122281116,
+                  142584274,
+                  126463251,
+                  122281210,
                   122242935,
                   121929101,
                   121222781,
-                  120414075
+                  120414133
                 ]
               }
             ],
@@ -8744,7 +8744,7 @@
                   {
                     "label": "Radio Garden (320kbps MP3)",
                     "type": "string",
-                    "value": "234227537.946981 Connected Seconds"
+                    "value": "234227631.632810 Connected Seconds"
                   },
                   {
                     "label": "Discord (320kbps MP3)",
@@ -8759,17 +8759,17 @@
                   {
                     "label": "radio.net (320kbps MP3)",
                     "type": "string",
-                    "value": "142582263.486591 Connected Seconds"
+                    "value": "142584274.551996 Connected Seconds"
                   },
                   {
                     "label": "TuneIn Radio (320kbps MP3)",
                     "type": "string",
-                    "value": "126456382.794251 Connected Seconds"
+                    "value": "126463251.997809 Connected Seconds"
                   },
                   {
                     "label": "91.3 Ayclt FM HD2 (320kbps MP3)",
                     "type": "string",
-                    "value": "122281116.939060 Connected Seconds"
+                    "value": "122281210.436736 Connected Seconds"
                   },
                   {
                     "label": "Radio FM (320kbps MP3)",
@@ -8789,7 +8789,7 @@
                   {
                     "label": "RadioReg (320kbps MP3)",
                     "type": "string",
-                    "value": "120414075.789815 Connected Seconds"
+                    "value": "120414133.355781 Connected Seconds"
                   }
                 ]
               }
@@ -8801,25 +8801,25 @@
             {
               "client_raw": "bot",
               "listeners": 109,
-              "connected_seconds": "37697170.419984",
+              "connected_seconds": "37697222.917854",
               "client": "Bot/Crawler"
             },
             {
               "client_raw": "desktop",
-              "listeners": 322,
-              "connected_seconds": "23215273.504797",
+              "listeners": 323,
+              "connected_seconds": "23221375.161491",
               "client": "Desktop Browser"
             },
             {
               "client_raw": "mobile",
-              "listeners": 894,
-              "connected_seconds": "2074708.505798",
+              "listeners": 896,
+              "connected_seconds": "2077397.569380",
               "client": "Mobile Device"
             },
             {
               "client_raw": "non_browser",
-              "listeners": 1572,
-              "connected_seconds": "2199477793.383744",
+              "listeners": 1573,
+              "connected_seconds": "2199478075.184032",
               "client": "Non-Browser"
             }
           ],
@@ -8834,9 +8834,9 @@
               {
                 "label": "Listeners",
                 "data": [
-                  1572,
-                  894,
-                  322,
+                  1573,
+                  896,
+                  323,
                   109
                 ]
               }
@@ -8848,17 +8848,17 @@
                   {
                     "label": "Non-Browser",
                     "type": "string",
-                    "value": "1572 Listeners"
+                    "value": "1573 Listeners"
                   },
                   {
                     "label": "Mobile Device",
                     "type": "string",
-                    "value": "894 Listeners"
+                    "value": "896 Listeners"
                   },
                   {
                     "label": "Desktop Browser",
                     "type": "string",
-                    "value": "322 Listeners"
+                    "value": "323 Listeners"
                   },
                   {
                     "label": "Bot/Crawler",
@@ -8880,10 +8880,10 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  2199477793,
-                  37697170,
-                  23215273,
-                  2074708
+                  2199478075,
+                  37697222,
+                  23221375,
+                  2077397
                 ]
               }
             ],
@@ -8894,22 +8894,22 @@
                   {
                     "label": "Non-Browser",
                     "type": "string",
-                    "value": "2199477793.383744 Connected Seconds"
+                    "value": "2199478075.184032 Connected Seconds"
                   },
                   {
                     "label": "Bot/Crawler",
                     "type": "string",
-                    "value": "37697170.419984 Connected Seconds"
+                    "value": "37697222.917854 Connected Seconds"
                   },
                   {
                     "label": "Desktop Browser",
                     "type": "string",
-                    "value": "23215273.504797 Connected Seconds"
+                    "value": "23221375.161491 Connected Seconds"
                   },
                   {
                     "label": "Mobile Device",
                     "type": "string",
-                    "value": "2074708.505798 Connected Seconds"
+                    "value": "2077397.569380 Connected Seconds"
                   }
                 ]
               }
@@ -8925,8 +8925,8 @@
             },
             {
               "browser": "Chrome",
-              "listeners": 380,
-              "connected_seconds": "23999987.959426"
+              "listeners": 383,
+              "connected_seconds": "24008778.679702"
             },
             {
               "browser": "Firefox",
@@ -8962,7 +8962,7 @@
               {
                 "label": "Listeners",
                 "data": [
-                  380,
+                  383,
                   342,
                   82,
                   33,
@@ -8978,7 +8978,7 @@
                   {
                     "label": "Chrome",
                     "type": "string",
-                    "value": "380 Listeners"
+                    "value": "383 Listeners"
                   },
                   {
                     "label": "Android Browser",
@@ -9022,7 +9022,7 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  23999987,
+                  24008778,
                   119186,
                   24226,
                   19403,
@@ -9038,7 +9038,7 @@
                   {
                     "label": "Chrome",
                     "type": "string",
-                    "value": "23999987.959426 Connected Seconds"
+                    "value": "24008778.679702 Connected Seconds"
                   },
                   {
                     "label": "Android Browser",
@@ -9121,6 +9121,12 @@
               "country": "Bulgaria"
             },
             {
+              "country_code": "BM",
+              "listeners": 1,
+              "connected_seconds": "2670.501518",
+              "country": "Bermuda"
+            },
+            {
               "country_code": "BO",
               "listeners": 3,
               "connected_seconds": "77899.179802",
@@ -9128,8 +9134,8 @@
             },
             {
               "country_code": "BR",
-              "listeners": 405,
-              "connected_seconds": "344188.905055",
+              "listeners": 406,
+              "connected_seconds": "344297.015806",
               "country": "Brazil"
             },
             {
@@ -9207,7 +9213,7 @@
             {
               "country_code": "DE",
               "listeners": 104,
-              "connected_seconds": "22525082.531106",
+              "connected_seconds": "22527208.670776",
               "country": "Germany"
             },
             {
@@ -9243,13 +9249,13 @@
             {
               "country_code": "FI",
               "listeners": 13,
-              "connected_seconds": "1100898.096709",
+              "connected_seconds": "1100950.594579",
               "country": "Finland"
             },
             {
               "country_code": "FR",
-              "listeners": 62,
-              "connected_seconds": "87831.494487",
+              "listeners": 63,
+              "connected_seconds": "87850.056551",
               "country": "France"
             },
             {
@@ -9542,8 +9548,8 @@
             },
             {
               "country_code": "RO",
-              "listeners": 16,
-              "connected_seconds": "1858.438394",
+              "listeners": 17,
+              "connected_seconds": "5949.029683",
               "country": "Romania"
             },
             {
@@ -9639,7 +9645,7 @@
             {
               "country_code": "US",
               "listeners": 1482,
-              "connected_seconds": "1812114730.725581",
+              "connected_seconds": "1812114789.340853",
               "country": "United States"
             },
             {
@@ -9703,11 +9709,11 @@
                 "label": "Listeners",
                 "data": [
                   1482,
-                  405,
+                  406,
                   105,
                   104,
                   96,
-                  62,
+                  63,
                   41,
                   32,
                   26,
@@ -9727,7 +9733,7 @@
                   {
                     "label": "Brazil",
                     "type": "string",
-                    "value": "405 Listeners"
+                    "value": "406 Listeners"
                   },
                   {
                     "label": "Canada",
@@ -9747,7 +9753,7 @@
                   {
                     "label": "France",
                     "type": "string",
-                    "value": "62 Listeners"
+                    "value": "63 Listeners"
                   },
                   {
                     "label": "Colombia",
@@ -9790,15 +9796,15 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  1812114730,
-                  22525082,
+                  1812114789,
+                  22527208,
                   1313134,
-                  1100898,
+                  1100950,
                   981308,
                   839804,
                   833307,
-                  344188,
-                  87831,
+                  344297,
+                  87850,
                   77899
                 ]
               }
@@ -9810,12 +9816,12 @@
                   {
                     "label": "United States",
                     "type": "string",
-                    "value": "1812114730.725581 Connected Seconds"
+                    "value": "1812114789.340853 Connected Seconds"
                   },
                   {
                     "label": "Germany",
                     "type": "string",
-                    "value": "22525082.531106 Connected Seconds"
+                    "value": "22527208.670776 Connected Seconds"
                   },
                   {
                     "label": "Colombia",
@@ -9825,7 +9831,7 @@
                   {
                     "label": "Finland",
                     "type": "string",
-                    "value": "1100898.096709 Connected Seconds"
+                    "value": "1100950.594579 Connected Seconds"
                   },
                   {
                     "label": "Hungary",
@@ -9845,12 +9851,12 @@
                   {
                     "label": "Brazil",
                     "type": "string",
-                    "value": "344188.905055 Connected Seconds"
+                    "value": "344297.015806 Connected Seconds"
                   },
                   {
                     "label": "France",
                     "type": "string",
-                    "value": "87831.494487 Connected Seconds"
+                    "value": "87850.056551 Connected Seconds"
                   },
                   {
                     "label": "Bolivia",
@@ -10529,7 +10535,7 @@
                   3.74,
                   3.52,
                   3.57,
-                  3.8,
+                  3.55,
                   3.76,
                   3.95,
                   3.98,
@@ -10635,7 +10641,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "3.8 Listeners"
+                    "value": "3.55 Listeners"
                   },
                   {
                     "label": "19:00",
@@ -10901,7 +10907,7 @@
                   1.98,
                   1.86,
                   1.81,
-                  4.16,
+                  2.77,
                   4.11,
                   4,
                   4.47,
@@ -11007,7 +11013,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "4.16 Listeners"
+                    "value": "2.77 Listeners"
                   },
                   {
                     "label": "19:00",
@@ -12641,7 +12647,7 @@
                     3.2,
                     3.18,
                     3.23,
-                    3.35,
+                    3.13,
                     3.47,
                     3.45,
                     3.38,
@@ -12747,7 +12753,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "3.35 Listeners"
+                      "value": "3.13 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -13013,7 +13019,7 @@
                     1.72,
                     1.67,
                     1.81,
-                    3.19,
+                    2.13,
                     3.34,
                     3.53,
                     3.23,
@@ -13119,7 +13125,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "3.19 Listeners"
+                      "value": "2.13 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -14352,21 +14358,6 @@
             },
             {
               "song": {
-                "id": "500556e336f16702e4eba796a0d68a61",
-                "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd3/album_art.1794485456.png",
-                "custom_fields": [],
-                "text": "USHER, Lil Jon, Ludacris - Confessions (Expanded Edition) - Yeah! (feat. Lil Jon & Ludacris)",
-                "artist": "USHER, Lil Jon, Ludacris",
-                "title": "Yeah! (feat. Lil Jon & Ludacris)",
-                "album": "",
-                "genre": "",
-                "isrc": "",
-                "lyrics": ""
-              },
-              "num_plays": 34
-            },
-            {
-              "song": {
                 "id": "e2c6caf174d6839e49845089080ef573",
                 "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd3/album_art.1794485456.png",
                 "custom_fields": [],
@@ -14388,6 +14379,21 @@
                 "text": "Destiny's Child - The Writing's On The Wall - Say My Name",
                 "artist": "Destiny's Child",
                 "title": "Say My Name",
+                "album": "",
+                "genre": "",
+                "isrc": "",
+                "lyrics": ""
+              },
+              "num_plays": 34
+            },
+            {
+              "song": {
+                "id": "500556e336f16702e4eba796a0d68a61",
+                "art": "https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm_hd3/album_art.1794485456.png",
+                "custom_fields": [],
+                "text": "USHER, Lil Jon, Ludacris - Confessions (Expanded Edition) - Yeah! (feat. Lil Jon & Ludacris)",
+                "artist": "USHER, Lil Jon, Ludacris",
+                "title": "Yeah! (feat. Lil Jon & Ludacris)",
                 "album": "",
                 "genre": "",
                 "isrc": "",
@@ -14444,7 +14450,7 @@
             },
             {
               "label": "More than Two Hours",
-              "value": 149
+              "value": 150
             }
           ],
           "chart": {
@@ -14465,7 +14471,7 @@
                   427,
                   402,
                   237,
-                  149,
+                  150,
                   97,
                   94,
                   50,
@@ -14495,7 +14501,7 @@
                   {
                     "label": "More than Two Hours",
                     "type": "string",
-                    "value": "149 Listeners"
+                    "value": "150 Listeners"
                   },
                   {
                     "label": "Five Minutes to Ten Minutes",
@@ -14527,7 +14533,7 @@
             {
               "stream_id": "local_3",
               "listeners": 38,
-              "connected_seconds": "122210221.386218",
+              "connected_seconds": "122210334.286629",
               "stream": "91.3 Ayclt FM HD3 (320kbps MP3)"
             },
             {
@@ -14539,13 +14545,13 @@
             {
               "stream_id": "local_34",
               "listeners": 37,
-              "connected_seconds": "123972494.744208",
+              "connected_seconds": "123973971.273147",
               "stream": "radio.net (320kbps MP3)"
             },
             {
               "stream_id": "local_35",
-              "listeners": 753,
-              "connected_seconds": "234097163.614630",
+              "listeners": 754,
+              "connected_seconds": "235277605.489745",
               "stream": "Radio Garden (320kbps MP3)"
             },
             {
@@ -14557,7 +14563,7 @@
             {
               "stream_id": "local_37",
               "listeners": 8,
-              "connected_seconds": "120412137.818639",
+              "connected_seconds": "120412173.798510",
               "stream": "RadioReg (320kbps MP3)"
             },
             {
@@ -14569,7 +14575,7 @@
             {
               "stream_id": "local_39",
               "listeners": 300,
-              "connected_seconds": "122156305.855588",
+              "connected_seconds": "122156355.279552",
               "stream": "TuneIn Radio (320kbps MP3)"
             },
             {
@@ -14644,7 +14650,7 @@
               {
                 "label": "Listeners",
                 "data": [
-                  753,
+                  754,
                   300,
                   179,
                   41,
@@ -14664,7 +14670,7 @@
                   {
                     "label": "Radio Garden (320kbps MP3)",
                     "type": "string",
-                    "value": "753 Listeners"
+                    "value": "754 Listeners"
                   },
                   {
                     "label": "TuneIn Radio (320kbps MP3)",
@@ -14732,16 +14738,16 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  234097163,
+                  235277605,
                   167074235,
                   156689927,
-                  123972494,
+                  123973971,
                   123002453,
                   122760982,
                   122632774,
-                  122210221,
+                  122210334,
                   122174015,
-                  122156305
+                  122156355
                 ]
               }
             ],
@@ -14752,7 +14758,7 @@
                   {
                     "label": "Radio Garden (320kbps MP3)",
                     "type": "string",
-                    "value": "234097163.614630 Connected Seconds"
+                    "value": "235277605.489745 Connected Seconds"
                   },
                   {
                     "label": "Discord (320kbps MP3)",
@@ -14767,7 +14773,7 @@
                   {
                     "label": "radio.net (320kbps MP3)",
                     "type": "string",
-                    "value": "123972494.744208 Connected Seconds"
+                    "value": "123973971.273147 Connected Seconds"
                   },
                   {
                     "label": "Radio FM (320kbps MP3)",
@@ -14787,7 +14793,7 @@
                   {
                     "label": "91.3 Ayclt FM HD3 (320kbps MP3)",
                     "type": "string",
-                    "value": "122210221.386218 Connected Seconds"
+                    "value": "122210334.286629 Connected Seconds"
                   },
                   {
                     "label": "The OneStop Radio (320kbps MP3)",
@@ -14797,7 +14803,7 @@
                   {
                     "label": "TuneIn Radio (320kbps MP3)",
                     "type": "string",
-                    "value": "122156305.855588 Connected Seconds"
+                    "value": "122156355.279552 Connected Seconds"
                   }
                 ]
               }
@@ -14809,25 +14815,25 @@
             {
               "client_raw": "bot",
               "listeners": 103,
-              "connected_seconds": "39077906.071115",
+              "connected_seconds": "39077924.586267",
               "client": "Bot/Crawler"
             },
             {
               "client_raw": "desktop",
               "listeners": 343,
-              "connected_seconds": "5549528.164170",
+              "connected_seconds": "5551004.693109",
               "client": "Desktop Browser"
             },
             {
               "client_raw": "mobile",
-              "listeners": 308,
-              "connected_seconds": "1453321.046199",
+              "listeners": 309,
+              "connected_seconds": "1463321.695459",
               "client": "Mobile Device"
             },
             {
               "client_raw": "non_browser",
               "listeners": 734,
-              "connected_seconds": "2073439603.640435",
+              "connected_seconds": "2074610224.655384",
               "client": "Non-Browser"
             }
           ],
@@ -14844,7 +14850,7 @@
                 "data": [
                   734,
                   343,
-                  308,
+                  309,
                   103
                 ]
               }
@@ -14866,7 +14872,7 @@
                   {
                     "label": "Mobile Device",
                     "type": "string",
-                    "value": "308 Listeners"
+                    "value": "309 Listeners"
                   },
                   {
                     "label": "Bot/Crawler",
@@ -14888,10 +14894,10 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  2073439603,
-                  39077906,
-                  5549528,
-                  1453321
+                  2074610224,
+                  39077924,
+                  5551004,
+                  1463321
                 ]
               }
             ],
@@ -14902,22 +14908,22 @@
                   {
                     "label": "Non-Browser",
                     "type": "string",
-                    "value": "2073439603.640435 Connected Seconds"
+                    "value": "2074610224.655384 Connected Seconds"
                   },
                   {
                     "label": "Bot/Crawler",
                     "type": "string",
-                    "value": "39077906.071115 Connected Seconds"
+                    "value": "39077924.586267 Connected Seconds"
                   },
                   {
                     "label": "Desktop Browser",
                     "type": "string",
-                    "value": "5549528.164170 Connected Seconds"
+                    "value": "5551004.693109 Connected Seconds"
                   },
                   {
                     "label": "Mobile Device",
                     "type": "string",
-                    "value": "1453321.046199 Connected Seconds"
+                    "value": "1463321.695459 Connected Seconds"
                   }
                 ]
               }
@@ -14933,8 +14939,8 @@
             },
             {
               "browser": "Chrome",
-              "listeners": 383,
-              "connected_seconds": "5017819.227425"
+              "listeners": 384,
+              "connected_seconds": "5029296.405624"
             },
             {
               "browser": "Firefox",
@@ -14970,7 +14976,7 @@
               {
                 "label": "Listeners",
                 "data": [
-                  383,
+                  384,
                   80,
                   45,
                   37,
@@ -14986,7 +14992,7 @@
                   {
                     "label": "Chrome",
                     "type": "string",
-                    "value": "383 Listeners"
+                    "value": "384 Listeners"
                   },
                   {
                     "label": "Safari",
@@ -15030,7 +15036,7 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  5017819,
+                  5029296,
                   851550,
                   41269,
                   38670,
@@ -15046,7 +15052,7 @@
                   {
                     "label": "Chrome",
                     "type": "string",
-                    "value": "5017819.227425 Connected Seconds"
+                    "value": "5029296.405624 Connected Seconds"
                   },
                   {
                     "label": "Opera",
@@ -15148,8 +15154,8 @@
             },
             {
               "country_code": "BR",
-              "listeners": 90,
-              "connected_seconds": "695929.731202",
+              "listeners": 91,
+              "connected_seconds": "705930.380462",
               "country": "Brazil"
             },
             {
@@ -15203,7 +15209,7 @@
             {
               "country_code": "DE",
               "listeners": 60,
-              "connected_seconds": "2803204.410605",
+              "connected_seconds": "2804829.819826",
               "country": "Germany"
             },
             {
@@ -15233,7 +15239,7 @@
             {
               "country_code": "FI",
               "listeners": 12,
-              "connected_seconds": "1858868.123921",
+              "connected_seconds": "1858886.639073",
               "country": "Finland"
             },
             {
@@ -15581,7 +15587,7 @@
             {
               "country_code": "US",
               "listeners": 784,
-              "connected_seconds": "1710310911.768680",
+              "connected_seconds": "1711481383.903347",
               "country": "United States"
             },
             {
@@ -15633,7 +15639,7 @@
                 "label": "Listeners",
                 "data": [
                   784,
-                  90,
+                  91,
                   69,
                   66,
                   60,
@@ -15657,7 +15663,7 @@
                   {
                     "label": "Brazil",
                     "type": "string",
-                    "value": "90 Listeners"
+                    "value": "91 Listeners"
                   },
                   {
                     "label": "Mexico",
@@ -15720,12 +15726,12 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  1710310911,
-                  2803204,
+                  1711481383,
+                  2804829,
                   2659422,
-                  1858868,
+                  1858886,
                   886180,
-                  695929,
+                  705930,
                   152418,
                   86890,
                   68669,
@@ -15740,12 +15746,12 @@
                   {
                     "label": "United States",
                     "type": "string",
-                    "value": "1710310911.768680 Connected Seconds"
+                    "value": "1711481383.903347 Connected Seconds"
                   },
                   {
                     "label": "Germany",
                     "type": "string",
-                    "value": "2803204.410605 Connected Seconds"
+                    "value": "2804829.819826 Connected Seconds"
                   },
                   {
                     "label": "Mexico",
@@ -15755,7 +15761,7 @@
                   {
                     "label": "Finland",
                     "type": "string",
-                    "value": "1858868.123921 Connected Seconds"
+                    "value": "1858886.639073 Connected Seconds"
                   },
                   {
                     "label": "Malta",
@@ -15765,7 +15771,7 @@
                   {
                     "label": "Brazil",
                     "type": "string",
-                    "value": "695929.731202 Connected Seconds"
+                    "value": "705930.380462 Connected Seconds"
                   },
                   {
                     "label": "Peru",
@@ -16459,7 +16465,7 @@
                   3.2,
                   3.18,
                   3.23,
-                  3.35,
+                  3.13,
                   3.47,
                   3.45,
                   3.38,
@@ -16565,7 +16571,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "3.35 Listeners"
+                    "value": "3.13 Listeners"
                   },
                   {
                     "label": "19:00",
@@ -16831,7 +16837,7 @@
                   1.72,
                   1.67,
                   1.81,
-                  3.19,
+                  2.13,
                   3.34,
                   3.53,
                   3.23,
@@ -16937,7 +16943,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "3.19 Listeners"
+                    "value": "2.13 Listeners"
                   },
                   {
                     "label": "19:00",
@@ -18421,7 +18427,7 @@
                     3.94,
                     3.92,
                     3.89,
-                    4.23,
+                    3.95,
                     4.17,
                     4.16,
                     4.15,
@@ -18527,7 +18533,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "4.23 Listeners"
+                      "value": "3.95 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -18793,7 +18799,7 @@
                     2,
                     2,
                     2,
-                    4.25,
+                    2.83,
                     4.02,
                     4,
                     4,
@@ -18899,7 +18905,7 @@
                     {
                       "label": "18:00",
                       "type": "string",
-                      "value": "4.25 Listeners"
+                      "value": "2.83 Listeners"
                     },
                     {
                       "label": "19:00",
@@ -20325,7 +20331,7 @@
             {
               "stream_id": "local_65",
               "listeners": 242,
-              "connected_seconds": "105824744.142176",
+              "connected_seconds": "106995163.478819",
               "stream": "Radio Garden (320kbps MP3)"
             },
             {
@@ -20379,7 +20385,7 @@
             {
               "stream_id": "local_76",
               "listeners": 8,
-              "connected_seconds": "189230914.033864",
+              "connected_seconds": "190251321.525171",
               "stream": "Discord (320kbps MP3)"
             },
             {
@@ -20403,7 +20409,7 @@
             {
               "stream_id": "local_83",
               "listeners": 6,
-              "connected_seconds": "173316868.406439",
+              "connected_seconds": "174337275.897746",
               "stream": "Discord (320kbps MP3)"
             },
             {
@@ -20518,9 +20524,9 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  173316868,
+                  174337275,
                   112912471,
-                  105824744,
+                  106995163,
                   93209456,
                   92956931,
                   92952792,
@@ -20538,7 +20544,7 @@
                   {
                     "label": "Discord (320kbps MP3)",
                     "type": "string",
-                    "value": "173316868.406439 Connected Seconds"
+                    "value": "174337275.897746 Connected Seconds"
                   },
                   {
                     "label": "OnlineRadioBox (320kbps MP3)",
@@ -20548,7 +20554,7 @@
                   {
                     "label": "Radio Garden (320kbps MP3)",
                     "type": "string",
-                    "value": "105824744.142176 Connected Seconds"
+                    "value": "106995163.478819 Connected Seconds"
                   },
                   {
                     "label": "91.3 Ayclt FM HD4 (320kbps MP3)",
@@ -20613,7 +20619,7 @@
             {
               "client_raw": "non_browser",
               "listeners": 149,
-              "connected_seconds": "1769245549.382891",
+              "connected_seconds": "1772456783.702148",
               "client": "Non-Browser"
             }
           ],
@@ -20674,7 +20680,7 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  1769245549,
+                  1772456783,
                   21680046,
                   81184,
                   19391
@@ -20688,7 +20694,7 @@
                   {
                     "label": "Non-Browser",
                     "type": "string",
-                    "value": "1769245549.382891 Connected Seconds"
+                    "value": "1772456783.702148 Connected Seconds"
                   },
                   {
                     "label": "Bot/Crawler",
@@ -21151,7 +21157,7 @@
             {
               "country_code": "US",
               "listeners": 150,
-              "connected_seconds": "1456153693.107564",
+              "connected_seconds": "1457324112.444207",
               "country": "United States"
             },
             {
@@ -21272,7 +21278,7 @@
               {
                 "label": "Connected Seconds",
                 "data": [
-                  1456153693,
+                  1457324112,
                   21565727,
                   49358,
                   9447,
@@ -21292,7 +21298,7 @@
                   {
                     "label": "United States",
                     "type": "string",
-                    "value": "1456153693.107564 Connected Seconds"
+                    "value": "1457324112.444207 Connected Seconds"
                   },
                   {
                     "label": "Canada",
@@ -21861,7 +21867,7 @@
                   3.94,
                   3.92,
                   3.89,
-                  4.23,
+                  3.95,
                   4.17,
                   4.16,
                   4.15,
@@ -21967,7 +21973,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "4.23 Listeners"
+                    "value": "3.95 Listeners"
                   },
                   {
                     "label": "19:00",
@@ -22233,7 +22239,7 @@
                   2,
                   2,
                   2,
-                  4.25,
+                  2.83,
                   4.02,
                   4,
                   4,
@@ -22339,7 +22345,7 @@
                   {
                     "label": "18:00",
                     "type": "string",
-                    "value": "4.25 Listeners"
+                    "value": "2.83 Listeners"
                   },
                   {
                     "label": "19:00",
