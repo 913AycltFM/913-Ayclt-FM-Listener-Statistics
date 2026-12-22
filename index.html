@@ -128,7 +128,7 @@ function drawWorldMap(){
  listeners.forEach((item,index)=>{
    const station=KEYS.includes(item.station)?item.station:"main";
    stationCounts[station]++;
-   let lat=Number(item.lat),lon=Number(item.lon);
+   let lat=item.lat===null||item.lat===undefined?NaN:Number(item.lat),lon=item.lon===null||item.lon===undefined?NaN:Number(item.lon);
    if(!Number.isFinite(lat)||!Number.isFinite(lon)){
      const center=centers.get(String(item.country||"").toUpperCase());
      if(!center)return;
