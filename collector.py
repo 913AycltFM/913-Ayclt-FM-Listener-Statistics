@@ -117,9 +117,11 @@ def fetch_geo_data(station_records: dict, timestamp: str) -> dict:
             result["station_status"][key] = "request_failed"
             print(f"WARNING geo {key}: {exc}", file=sys.stderr)
 
+    station_statuses = result["station_status"].values()
+    incomplete = any(value in {"request_failed", "station_id_unavailable"} for value in station_statuses)
     if any_location:
-        result["status"] = "available"
-    elif any(value == "request_failed" for value in result["station_status"].values()):
+        result["status"] = "partial" if incomplete else "available"
+    elif incomplete:
         result["status"] = "request_failed"
     else:
         result["status"] = "no_location_data"
