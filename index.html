@@ -36,7 +36,7 @@
   <article class="panel" id="stations"><div class="panelhead"><div><h2>Station breakdown</h2><p>Live Listener Count · Refreshes Every 1 Second</p></div></div><div class="stationlist" id="stationlist"><div class="empty">Waiting for the first API sample…</div></div></article>
  </section>
 
- <section class="panel" id="global-listeners"><div class="panelhead"><div><h2>Live Global Listener Map</h2><p>Approximate listener distribution by country across all four stations</p></div><span class="status" id="geoStatus">Loading map data…</span></div><div class="geo-layout"><div><div id="worldMap" class="mapwrap" role="img" aria-label="World map showing approximate listener counts by country"></div><div class="geo-note">Country-level estimates only. No listener IP addresses, exact coordinates, or city-level locations are published. Counts represent station connections and may include the same person on more than one station.</div></div><div><div class="countrylist" id="countryList"><div class="empty">Waiting for geolocation data…</div></div></div></div></section>
+ <section class="panel" id="global-listeners"><div class="panelhead"><div><h2>Live Global Listener Map</h2><p>One approximate marker per active listening connection</p></div><span class="status" id="geoStatus">Loading map data…</span></div><div class="geo-layout"><div><div id="worldMap" class="mapwrap" role="img" aria-label="World map showing approximate listener counts by country"></div><div class="geo-note">Each dot represents an active station connection/device session, not a verified unique person. Locations are approximate IP-based GeoIP; coordinates are rounded and may be unavailable. When only a country is known, dots are spread slightly around that country’s center for visibility. No IP addresses or device identifiers are published.</div></div><div><div class="countrylist" id="countryList"><div class="empty">Waiting for geolocation data…</div></div></div></div></section>
  <section class="panel" id="history"><div class="panelhead"><div><h2>Daily station report</h2><p>Peak, average and listener observations by station</p></div></div><div class="tablewrap"><table><thead><tr><th>Station</th><th>Listening now</th><th>Peak today</th><th>Average</th><th>Observations</th><th>API unique*</th></tr></thead><tbody id="report"><tr><td colspan="6">No collected samples yet.</td></tr></tbody></table></div><div class="notice">* API unique is AzuraCast's reported rolling unique count, not a calendar-day unique listener total. Observations are not unique people.</div></section>
  
  <div class="footer">91.3 Ayclt FM · La Marque Texas #1 Hit Music Station</div>
@@ -106,43 +106,54 @@ function initWorldMap(){
 function drawWorldMap(){
  if(!worldMap||!worldGeoJson)return;
  if(worldLayer)worldMap.removeLayer(worldLayer);
- const byCountry=new Map((geoData?.countries||[]).map(x=>[String(x.country||"").trim().toUpperCase(),x]));
- const counts=new Map((geoData?.countries||[]).map(x=>[countryKey(x.country),Number(x.count)||0]));
- const max=Math.max(1,...counts.values());
- const color=v=>v<=0?"#263650":v/max>.66?"#35d7f2":v/max>.33?"#398fc4":"#6558bd";
+ const listeners=geoData?.listeners||[];
+ const countryCounts=new Map();
+ listeners.forEach(x=>{const code=String(x.country||"").trim().toUpperCase();if(code)countryCounts.set(code,(countryCounts.get(code)||0)+1);});
  const isoOf=p=>String(p["ISO3166-1-Alpha-2"]||p.ISO_A2||p.iso_a2||p.ISO2||"").toUpperCase();
  const nameOf=p=>p.ADMIN||p.name||p.NAME||p.name_en||"";
+ const max=Math.max(1,...countryCounts.values());
  worldLayer=L.geoJSON(worldGeoJson,{style:feature=>{
-   const p=feature.properties||{},item=byCountry.get(isoOf(p)),count=item?Number(item.count)||0:(counts.get(countryKey(nameOf(p)))||0);
-   return{color:"#657796",weight:.55,fillColor:color(count),fillOpacity:count?0.82:0.24};
+   const p=feature.properties||{},count=countryCounts.get(isoOf(p))||0;
+   return{color:"#657796",weight:.55,fillColor:count/max>.66?"#35d7f2":count/max>.33?"#398fc4":"#6558bd",fillOpacity:count?0.82:0.24};
  },onEachFeature:(feature,layer)=>{
-   const p=feature.properties||{},item=byCountry.get(isoOf(p)),name=nameOf(p)||"Country",count=item?Number(item.count)||0:(counts.get(countryKey(name))||0);
-   if(count)layer.bindTooltip(name+": "+count.toLocaleString()+" listener connections");
+   const p=feature.properties||{},count=countryCounts.get(isoOf(p))||0;
+   if(count)layer.bindTooltip(nameOf(p)+": "+count.toLocaleString()+" active connections");
  }}).addTo(worldMap);
- // Add visible pins at country-level approximate centers. These are not listener coordinates.
- (geoData?.countries||[]).forEach(item=>{
-   const code=String(item.country||"").trim().toUpperCase();
-   let countryLayer=null;
-   worldLayer.eachLayer(layer=>{
-     const p=layer.feature?.properties||{};
-     if(isoOf(p)===code)countryLayer=layer;
-   });
-   if(!countryLayer)return;
-   const center=countryLayer.getBounds().getCenter();
-   const count=Number(item.count)||0;
-   const marker=L.circleMarker(center,{radius:Math.min(18,7+Math.sqrt(count)*2),color:"#ffffff",weight:2,fillColor:"#ffbd4a",fillOpacity:0.95});
-   marker.bindTooltip("<strong>"+escapeHtml(item.country)+"</strong><br>"+count.toLocaleString()+" listener connections",{direction:"top"});
+ const centers=new Map();
+ worldLayer.eachLayer(layer=>{
+   const code=isoOf(layer.feature?.properties||{});
+   if(code)centers.set(code,layer.getBounds().getCenter());
+ });
+ const stationCounts={main:0,hd2:0,hd3:0,hd4:0};
+ listeners.forEach((item,index)=>{
+   const station=KEYS.includes(item.station)?item.station:"main";
+   stationCounts[station]++;
+   let lat=Number(item.lat),lon=Number(item.lon);
+   if(!Number.isFinite(lat)||!Number.isFinite(lon)){
+     const center=centers.get(String(item.country||"").toUpperCase());
+     if(!center)return;
+     // Small deterministic visual spread only; this is not a claimed device location.
+     const angle=index*2.399963,spread=0.12+0.035*Math.sqrt(index%7);
+     lat=center.lat+Math.sin(angle)*spread;
+     lon=center.lng+Math.cos(angle)*spread;
+   }
+   const marker=L.circleMarker([lat,lon],{radius:6,color:"#fff",weight:1.5,fillColor:COLORS[KEYS.indexOf(station)],fillOpacity:.95});
+   marker.bindTooltip("<strong>"+escapeHtml(db.stations?.[station]?.name||station.toUpperCase())+"</strong><br>Approximate location: "+escapeHtml(item.country||"Unknown country"));
    marker.addTo(worldMap);
  });
 }
 function renderGeo(){
  const status=$("geoStatus"),list=$("countryList");
  if(!geoData){status.textContent="Geolocation data unavailable";list.innerHTML='<div class="empty">No location data has been loaded yet.</div>';return;}
- const messages={api_key_missing:"Add AZURACAST_API_KEY to GitHub Actions secrets.",no_location_data:"No country locations returned. Check that GeoLite IP geolocation is installed and enabled in AzuraCast.",request_failed:"Listener location API failed. Check API-key permissions and AzuraCast listener privacy settings.",available:"Country-level locations · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently")};
+ const messages={api_key_missing:"Add AZURACAST_API_KEY to GitHub Actions secrets.",no_location_data:"No country locations returned. Check that GeoLite IP geolocation is installed and enabled in AzuraCast.",request_failed:"Listener location API failed. Check API-key permissions and AzuraCast listener privacy settings.",available:"Individual connection markers · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently")};
  status.textContent=messages[geoData.status]||"Map data status: "+geoData.status;
- const countries=geoData.countries||[];
- if(!countries.length){list.innerHTML='<div class="empty">Country locations will appear here when AzuraCast provides geolocated listener details.</div>';}
- else{list.innerHTML=countries.map(item=>{const breakdown=KEYS.map(k=>{const v=Number(item.stations?.[k]||0);return v?((db.stations?.[k]?.name||k.toUpperCase())+": "+v):null}).filter(Boolean).join(" · ");return'<div class="countryrow"><span>'+escapeHtml(item.country)+'</span><strong>'+n(item.count)+'</strong><div class="countrymeta">'+(breakdown||"No station breakdown")+'</div></div>'}).join("");}
+ const listeners=geoData.listeners||[];
+ if(!listeners.length){list.innerHTML='<div class="empty">Active listener connection locations will appear after the next successful collection.</div>';}
+ else{
+  const counts=KEYS.map(k=>({key:k,count:listeners.filter(x=>x.station===k).length}));
+  list.innerHTML='<div class="countryrow"><span><strong>'+n(listeners.length)+'</strong> active connections with location data</span><strong>LIVE</strong><div class="countrymeta">'+counts.map(x=>escapeHtml(db.stations?.[x.key]?.name||x.key.toUpperCase())+': '+n(x.count)).join(' · ')+'</div></div>'+
+   '<div class="countryrow"><span>Map markers</span><strong>'+n(listeners.length)+'</strong><div class="countrymeta">One marker per active station connection. A listener using multiple stations or devices may appear more than once.</div></div>';
+ }
  drawWorldMap();
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
