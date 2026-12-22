@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-22T05:31:10Z",
+  "updated_at": "2026-12-22T05:35:05Z",
   "source": "AzuraCast authenticated listeners API; per-connection approximate GeoIP",
   "status": "available",
   "listeners": [
@@ -29,12 +29,6 @@
       "lon": -119.7
     },
     {
-      "station": "main",
-      "country": "BZ",
-      "lat": 17.5,
-      "lon": -88.2
-    },
-    {
       "station": "hd2",
       "country": "US",
       "lat": 38.9,
@@ -47,12 +41,6 @@
       "lon": -118.2
     },
     {
-      "station": "hd2",
-      "country": "DE",
-      "lat": 51.3,
-      "lon": 9.5
-    },
-    {
       "station": "hd3",
       "country": "US",
       "lat": 38.9,
@@ -63,12 +51,6 @@
       "country": "US",
       "lat": 37.8,
       "lon": -97.8
-    },
-    {
-      "station": "hd3",
-      "country": "DE",
-      "lat": 50.5,
-      "lon": 12.4
     },
     {
       "station": "hd4",
