@@ -6,7 +6,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d1b">
 <title>Listener Statistics | 91.3 Ayclt FM</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{color-scheme:dark;--bg:#090d1b;--panel:#111a2d;--panel2:#151f35;--line:#24314c;--muted:#93a3bf;--text:#f3f6ff;--cyan:#35d7f2;--violet:#9274ff;--green:#4ce0a1;--pink:#f17fc5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#20295a 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -16,7 +15,7 @@
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.shell{grid-template-columns:75px 1fr}.sidebar{padding:20px 9px}.brand{justify-content:center;padding:5px 0 25px}.brand div:last-child,.navlabel,.nav a span:last-child,.sidefoot{display:none}.nav a{justify-content:center;padding:13px 5px}.nav .ico{font-size:18px}}
 @media(max-width:600px){.listening-now{padding:19px 17px;gap:12px}.listening-now-copy p{max-width:190px}.listening-now-count{font-size:48px}.headingbrand{gap:12px;flex-wrap:wrap}.site-logo{width:58px;height:58px}.brand-listeners{margin-left:0;padding:8px 12px;min-width:100px}.brand-listeners strong{font-size:21px}.shell{display:block}.sidebar{position:static;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.brand{display:none}.nav{display:flex;justify-content:space-around}.navlabel{display:none}.nav a{margin:0;padding:10px}.nav a span:last-child{display:none}main{padding:23px 14px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}.cards{gap:9px}.card{padding:14px}.metric{font-size:26px}.cardtop{font-size:11px}.panel{padding:15px}.chartwrap{height:205px}}
 
-.station-maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.station-map-card{min-width:0;padding:13px;border:1px solid #24314c;border-radius:13px;background:#0e1729}.station-map-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:700;font-size:13px}.station-map-head img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#fff;padding:2px}.station-map-count{margin-left:auto;color:var(--muted);font-size:11px;font-weight:500}.station-map{height:300px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1425}.station-country-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.station-country{padding:4px 7px;border:1px solid #263653;border-radius:7px;color:#c4d0e4;font-size:10px}.geo-layout{display:grid;grid-template-columns:minmax(0,1fr)}.mapwrap{height:390px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1425}.countrylist{display:grid;gap:8px;max-height:390px;overflow:auto}.countryrow{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:10px 12px;border:1px solid #202e48;background:#0e1729;border-radius:10px;font-size:12px}.countryrow strong{font-size:15px;font-variant-numeric:tabular-nums}.countrymeta{grid-column:1/-1;color:var(--muted);font-size:10px}.geo-note{color:var(--muted);font-size:11px;margin-top:12px}.leaflet-container{background:#0b1425;font:12px system-ui}.leaflet-control-attribution{font-size:9px!important}@media(max-width:850px){.station-maps{grid-template-columns:1fr}.station-map{height:280px}}
+
 </style>
 </head>
 <body>
@@ -36,13 +35,11 @@
   <article class="panel" id="stations"><div class="panelhead"><div><h2>Station breakdown</h2><p>Live Listener Count · Refreshes Every 1 Second</p></div></div><div class="stationlist" id="stationlist"><div class="empty">Waiting for the first API sample…</div></div></article>
  </section>
 
- <section class="panel" id="global-listeners"><div class="panelhead"><div><h2>Live Global Listener Maps</h2><p>Separate AzuraCast GeoIP map for each station</p></div><span class="status" id="geoStatus">Loading map data…</span></div><div class="station-maps" id="stationMaps"></div><div class="geo-note">Each map shows only that station's active listener connections. Markers appear only where AzuraCast supplies latitude and longitude; no synthetic positions are added. IP-based locations are estimates, not GPS positions. No IP addresses or device identifiers are published.</div></section>
  <section class="panel" id="history"><div class="panelhead"><div><h2>Daily station report</h2><p>Peak, average and listener observations by station</p></div></div><div class="tablewrap"><table><thead><tr><th>Station</th><th>Listening now</th><th>Peak today</th><th>Average</th><th>Observations</th><th>API unique*</th></tr></thead><tbody id="report"><tr><td colspan="6">No collected samples yet.</td></tr></tbody></table></div><div class="notice">* API unique is AzuraCast's reported rolling unique count, not a calendar-day unique listener total. Observations are not unique people.</div></section>
  
  <div class="footer">91.3 Ayclt FM · La Marque Texas #1 Hit Music Station</div>
 </main>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const KEYS=["main","hd2","hd3","hd4"];
 const COLORS=["#35d7f2","#9274ff","#4ce0a1","#f17fc5"];
@@ -86,70 +83,15 @@ function drawChart(samples){
  ctx.fillStyle="#8293b1";ctx.textAlign="center";const step=Math.max(1,Math.ceil(entries.length/5));
  entries.forEach((e,i)=>{if(i%step===0||i===entries.length-1)ctx.fillText(e[0],pts[i].x,h-7);});
 }
-function render(){const samples=daySamples("today"),latest=db.samples.at(-1)||{},totals=KEYS.map(k=>aggregate(samples,k)),combined=samples.map(s=>KEYS.reduce((sum,k)=>sum+(s.stations?.[k]?.current||0),0));const liveTotal=KEYS.reduce((a,k)=>a+(liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0),0);$("live").textContent=n(liveTotal);$("brandLive").textContent=n(liveTotal);$("peak").textContent=n(combined.length?Math.max(...combined):0);$("average").textContent=combined.length?(combined.reduce((a,b)=>a+b,0)/combined.length).toFixed(1):"0";$("observations").textContent=n(combined.reduce((a,b)=>a+b,0));const max=Math.max(1,...KEYS.map(k=>liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0));$("stationlist").innerHTML=KEYS.map((k,i)=>{const name=db.stations?.[k]?.name||latest.stations?.[k]?.name||k.toUpperCase(),v=liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0;return'<div class="station"><div class="stationname"><img class="stationlogo" src="'+LOGOS[k]+'" alt="" loading="lazy">'+escapeHtml(name)+'</div><div class="stationcount">'+n(v)+'</div><div class="bar"><span style="width:'+(v/max*100)+'%;background:'+COLORS[i]+'"></span></div></div>'}).join("");$("report").innerHTML=KEYS.map((k,i)=>{const a=totals[i];return'<tr><td><span class="stationtag"><img class="reportlogo" src="'+LOGOS[k]+'" alt="" loading="lazy">'+escapeHtml(db.stations?.[k]?.name||k.toUpperCase())+'</span></td><td>'+n(liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0)+'</td><td>'+n(a.peak)+'</td><td>'+a.avg.toFixed(1)+'</td><td>'+n(a.observations)+'</td><td>'+n(a.unique)+'</td></tr>'}).join("")+'<tr class="totalrow"><td><strong>All Stations Total</strong></td><td><strong>'+n(liveTotal)+'</strong></td><td><strong>'+n(combined.length?Math.max(...combined):0)+'</strong></td><td><strong>'+(combined.length?(combined.reduce((a,b)=>a+b,0)/combined.length).toFixed(1):"0.0")+'</strong></td><td><strong>'+n(combined.reduce((a,b)=>a+b,0))+'</strong></td><td>—</td></tr>';drawChart(daySamples($("range").value));renderGeo()}
+function render(){const samples=daySamples("today"),latest=db.samples.at(-1)||{},totals=KEYS.map(k=>aggregate(samples,k)),combined=samples.map(s=>KEYS.reduce((sum,k)=>sum+(s.stations?.[k]?.current||0),0));const liveTotal=KEYS.reduce((a,k)=>a+(liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0),0);$("live").textContent=n(liveTotal);$("brandLive").textContent=n(liveTotal);$("peak").textContent=n(combined.length?Math.max(...combined):0);$("average").textContent=combined.length?(combined.reduce((a,b)=>a+b,0)/combined.length).toFixed(1):"0";$("observations").textContent=n(combined.reduce((a,b)=>a+b,0));const max=Math.max(1,...KEYS.map(k=>liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0));$("stationlist").innerHTML=KEYS.map((k,i)=>{const name=db.stations?.[k]?.name||latest.stations?.[k]?.name||k.toUpperCase(),v=liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0;return'<div class="station"><div class="stationname"><img class="stationlogo" src="'+LOGOS[k]+'" alt="" loading="lazy">'+escapeHtml(name)+'</div><div class="stationcount">'+n(v)+'</div><div class="bar"><span style="width:'+(v/max*100)+'%;background:'+COLORS[i]+'"></span></div></div>'}).join("");$("report").innerHTML=KEYS.map((k,i)=>{const a=totals[i];return'<tr><td><span class="stationtag"><img class="reportlogo" src="'+LOGOS[k]+'" alt="" loading="lazy">'+escapeHtml(db.stations?.[k]?.name||k.toUpperCase())+'</span></td><td>'+n(liveNow[k]?.current ?? latest.stations?.[k]?.current ?? 0)+'</td><td>'+n(a.peak)+'</td><td>'+a.avg.toFixed(1)+'</td><td>'+n(a.observations)+'</td><td>'+n(a.unique)+'</td></tr>'}).join("")+'<tr class="totalrow"><td><strong>All Stations Total</strong></td><td><strong>'+n(liveTotal)+'</strong></td><td><strong>'+n(combined.length?Math.max(...combined):0)+'</strong></td><td><strong>'+(combined.length?(combined.reduce((a,b)=>a+b,0)/combined.length).toFixed(1):"0.0")+'</strong></td><td><strong>'+n(combined.reduce((a,b)=>a+b,0))+'</strong></td><td>—</td></tr>';drawChart(daySamples($("range").value))}
 async function loadHistory(){try{const res=await fetch("data/metrics.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("History HTTP "+res.status);db=await res.json();render()}catch(e){console.error(e)}}
 async function loadHistoricalReports(){try{const res=await fetch("data/historical_reports.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("Historical report HTTP "+res.status);historicalReports=await res.json();render()}catch(e){console.error("AzuraCast historical reports unavailable:",e)}}
 async function loadLive(){const status=$("status");try{const results=await Promise.all(KEYS.map(async key=>{const res=await fetch(API+SHORTCODES[key]+"?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error(key+" HTTP "+res.status);const data=await res.json();const listeners=data.listeners||{};return [key,{current:Math.max(0,Number(listeners.current)||0),unique:Math.max(0,Number(listeners.unique)||0),name:data.station?.name||db.stations?.[key]?.name||key.toUpperCase()}]}));liveNow=Object.fromEntries(results);liveUpdated=new Date();render();status.innerHTML='<i class="dot"></i>LIVE · updated '+liveUpdated.toLocaleTimeString()}catch(e){status.innerHTML='<i class="dot" style="background:#ff9baf"></i>Live connection issue';console.error("Live AzuraCast update failed:",e);render()}}
-async function refreshAll(){await Promise.all([loadHistory(),loadHistoricalReports(),loadLive(),loadGeo()])}
+async function refreshAll(){await Promise.all([loadHistory(),loadHistoricalReports(),loadLive()])}
 
-let geoData=null,geoRenderedAt=null,worldMaps={},worldGeoJson=null;
-function initWorldMaps(){
- if(!window.L){$("geoStatus").textContent="Map library unavailable";return;}
- $("stationMaps").innerHTML=KEYS.map((key,i)=>'<article class="station-map-card"><h3 class="station-map-head"><img src="'+LOGOS[key]+'" alt="">'+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+'<span class="station-map-count" id="mapCount-'+key+'">0 connections</span></h3><div class="station-map" id="map-'+key+'" role="img" aria-label="Approximate listener connection locations for '+escapeHtml(key)+'"></div><div class="station-country-list" id="countries-'+key+'"><span class="empty">Waiting for location data…</span></div></article>').join("");
- KEYS.forEach(key=>{
-  const map=L.map("map-"+key,{worldCopyJump:false,scrollWheelZoom:false,doubleClickZoom:false,minZoom:1,maxZoom:5,preferCanvas:true}).setView([18,0],2);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:5,updateWhenIdle:true,updateWhenZooming:false,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  map._markerLayer=L.layerGroup().addTo(map);
-  map._countryCounts=new Map();
-  worldMaps[key]=map;
- });
- fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson").then(r=>{if(!r.ok)throw Error("World map data unavailable");return r.json()}).then(data=>{
-  worldGeoJson=data;
-  KEYS.forEach((key,i)=>{
-   const map=worldMaps[key];if(!map)return;
-   const isoOf=p=>String(p["ISO3166-1-Alpha-2"]||p.ISO_A2||p.iso_a2||p.ISO2||"").toUpperCase();
-   const nameOf=p=>p.ADMIN||p.name||p.NAME||p.name_en||"";
-   map._countryLayer=L.geoJSON(worldGeoJson,{
-    renderer:L.canvas({padding:0.25}),
-    style:feature=>{const count=map._countryCounts.get(isoOf(feature.properties||{}))||0;const max=map._countryMax||1;return{color:"#657796",weight:.5,fillColor:COLORS[i],fillOpacity:count?Math.min(.85,.28+count/max*.55):.18};},
-    onEachFeature:(feature,layer)=>{const p=feature.properties||{};const code=isoOf(p);layer.bindTooltip(()=>{const count=map._countryCounts.get(code)||0;return escapeHtml(nameOf(p))+": "+count+" active connections";});}
-   }).addTo(map);
-  });
-  drawWorldMaps();
-  requestAnimationFrame(()=>KEYS.forEach(k=>worldMaps[k]?.invalidateSize({pan:false})));
- }).catch(e=>{$("geoStatus").textContent="World map boundaries unavailable";console.error(e)});
-}
-function drawWorldMaps(){
- if(!worldGeoJson)return;
- const all=geoData?.listeners||[];
- KEYS.forEach((key,i)=>{
-  const map=worldMaps[key];if(!map)return;
-  const listeners=all.filter(x=>x.station===key),counts=new Map();
-  listeners.forEach(x=>{const code=String(x.country||"").trim().toUpperCase();if(code)counts.set(code,(counts.get(code)||0)+1);});
-  map._countryCounts=counts;
-  map._countryMax=Math.max(1,...counts.values());
-  map._countryLayer?.setStyle(feature=>{const p=feature.properties||{};const code=String(p["ISO3166-1-Alpha-2"]||p.ISO_A2||p.iso_a2||p.ISO2||"").toUpperCase();const count=counts.get(code)||0;return{fillOpacity:count?Math.min(.85,.28+count/map._countryMax*.55):.18};});
-  map._markerLayer.clearLayers();
-  listeners.forEach(item=>{
-   const lat=item.lat===null||item.lat===undefined?NaN:Number(item.lat),lon=item.lon===null||item.lon===undefined?NaN:Number(item.lon);
-   if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
-   L.circleMarker([lat,lon],{radius:6,color:"#fff",weight:1.5,fillColor:COLORS[i],fillOpacity:.95}).bindTooltip("<strong>"+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+"</strong><br>AzuraCast GeoIP location · "+escapeHtml(item.country||"Unknown country")).addTo(map._markerLayer);
-  });
-  $("mapCount-"+key).textContent=n(listeners.length)+" connections";
-  const countryNames=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(([code,count])=>'<span class="station-country">'+escapeHtml(code)+': '+n(count)+'</span>');
-  $("countries-"+key).innerHTML=countryNames.join("")||'<span class="station-country">No country locations reported</span>';
- });
-}
-function renderGeo(){
- const status=$("geoStatus");
- if(!geoData){status.textContent="Geolocation data unavailable";return;}
- const messages={partial:"Some stations could not be refreshed; showing available station locations. · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently"),api_key_missing:"Add AZURACAST_API_KEY to GitHub Actions secrets.",no_location_data:"No country locations returned. Check GeoLite IP geolocation in AzuraCast.",request_failed:"Listener location API failed. Check API-key permissions and listener privacy settings.",available:"AzuraCast GeoIP · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently")};
- status.textContent=messages[geoData.status]||"Map data status: "+geoData.status;
- drawWorldMaps();
-}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-async function loadGeo(){try{const res=await fetch("data/geo.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("Geo data HTTP "+res.status);const next=await res.json();const changed=next.updated_at!==geoRenderedAt;geoData=next;if(changed){geoRenderedAt=next.updated_at;renderGeo();}else{$("geoStatus").textContent="AzuraCast GeoIP · checking every 5 seconds · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently");}}catch(e){console.error("Listener geolocation unavailable:",e);$("geoStatus").textContent="Waiting for first geolocation collection";}}
 
-$("refresh").addEventListener("click",refreshAll);$("range").addEventListener("change",render);window.addEventListener("resize",render);initWorldMaps();refreshAll();setInterval(loadLive,1000);setInterval(loadHistory,60000);setInterval(loadHistoricalReports,600000);setInterval(loadGeo,5000);
+
+$("refresh").addEventListener("click",refreshAll);$("range").addEventListener("change",render);window.addEventListener("resize",render);initWorldMaps();refreshAll();setInterval(loadLive,1000);setInterval(loadHistory,60000);setInterval(loadHistoricalReports,600000);
 </script>
 </body></html>
