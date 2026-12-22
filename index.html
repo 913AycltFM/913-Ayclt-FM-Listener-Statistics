@@ -109,7 +109,7 @@ function drawWorldMap(){
  const counts=new Map((geoData?.countries||[]).map(x=>[countryKey(x.country),Number(x.count)||0]));
  const max=Math.max(1,...counts.values());
  const color=v=>v<=0?"#263650":v/max>.66?"#35d7f2":v/max>.33?"#398fc4":"#6558bd";
- worldLayer=L.geoJSON(worldGeoJson,{style:feature=>{const p=feature.properties||{},name=p.ADMIN||p.name||p.NAME||p.name_en||"";const count=counts.get(countryKey(name))||0;return{color:"#657796",weight:.55,fillColor:color(count),fillOpacity:count?.82:.24};},onEachFeature:(feature,layer)=>{const p=feature.properties||{},name=p.ADMIN||p.name||p.NAME||p.name_en||"Country",count=counts.get(countryKey(name))||0;layer.bindTooltip(name+": "+count.toLocaleString()+" listener connections");}}).addTo(worldMap);
+ worldLayer=L.geoJSON(worldGeoJson,{style:feature=>{const p=feature.properties||{},name=p.ADMIN||p.name||p.NAME||p.name_en||"";const count=counts.get(countryKey(name))||0;return{color:"#657796",weight:.55,fillColor:color(count),fillOpacity:count ? 0.82 : 0.24};},onEachFeature:(feature,layer)=>{const p=feature.properties||{},name=p.ADMIN||p.name||p.NAME||p.name_en||"Country",count=counts.get(countryKey(name))||0;layer.bindTooltip(name+": "+count.toLocaleString()+" listener connections");}}).addTo(worldMap);
 }
 function renderGeo(){
  const status=$("geoStatus"),list=$("countryList");
