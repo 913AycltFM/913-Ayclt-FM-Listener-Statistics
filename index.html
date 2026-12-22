@@ -93,7 +93,7 @@ async function loadLive(){const status=$("status");try{const results=await Promi
 async function refreshAll(){await Promise.all([loadHistory(),loadHistoricalReports(),loadLive(),loadGeo()])}
 
 let geoData=null,worldMap=null,worldLayer=null,worldGeoJson=null;
-function normCountry(value){return String(value||"").trim().toLowerCase().replace(/[.,]/g,"").replace(/\\s+/g," ");}
+function normCountry(value){return String(value||"").trim().toLowerCase().replace(/[.,]/g,"").replace(/\s+/g," ");}
 const COUNTRY_ALIASES={"united states":"united states of america","usa":"united states of america","u s a":"united states of america","uk":"united kingdom","russia":"russian federation","south korea":"south korea","north korea":"north korea","iran":"iran","viet nam":"vietnam","ivory coast":"côte d'ivoire","czechia":"czech republic","tanzania":"united republic of tanzania","bolivia":"bolivia"};
 function countryKey(value){const n=normCountry(value);return COUNTRY_ALIASES[n]||n;}
 function initWorldMap(){
