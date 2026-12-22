@@ -57,8 +57,8 @@ def main() -> int:
     end = datetime.now(timezone.utc).isoformat(timespec="seconds")
     imported_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     result = {
-        "version": 1,
-        "source": "AzuraCast reports overview/charts",
+        "version": 2,
+        "source": "AzuraCast station statistics reports",
         "classification": "AzuraCast historical report response; not five-minute listener samples",
         "requested_range": {"start": START, "end": end},
         "imported_at": imported_at,
@@ -69,18 +69,41 @@ def main() -> int:
     for key, shortcode in STATIONS.items():
         try:
             sid = station_id(shortcode)
-            report = get_json(
-                f"/api/station/{urllib.parse.quote(sid, safe='')}/reports/overview/charts",
-                {"start": START, "end": end},
-                authenticated=True,
-            )
+            station_reports = {}
+            report_endpoints = {
+                "charts": "charts",
+                "best-and-worst": "best-and-worst",
+                "by-listening-time": "by-listening-time",
+                "by-stream": "by-stream",
+                "by-client": "by-client",
+                "by-browser": "by-browser",
+                "by-country": "by-country",
+            }
+            for report_name, endpoint in report_endpoints.items():
+                try:
+                    station_reports[report_name] = get_json(
+                        f"/api/station/{urllib.parse.quote(sid, safe='')}/reports/overview/{endpoint}",
+                        {"start": START, "end": end, **({"type": "average"} if endpoint == "charts" else {})},
+                        authenticated=True,
+                    )
+                    print(f"{key}: {report_name} report retrieved")
+                except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError) as report_exc:
+                    detail = str(report_exc)
+                    if isinstance(report_exc, urllib.error.HTTPError):
+                        try:
+                            detail += " — " + report_exc.read(1000).decode("utf-8", "replace")
+                        except Exception:
+                            pass
+                    result.setdefault("report_errors", {}).setdefault(key, {})[report_name] = detail
+                    print(f"WARNING {key} {report_name}: {detail}", file=sys.stderr)
+
             result["stations"][key] = {
                 "shortcode": shortcode,
                 "station_id": sid,
-                "response": report,
+                "reports": station_reports,
+                "response": station_reports.get("charts", {}),
             }
-            keys = ", ".join(report.keys()) if isinstance(report, dict) else type(report).__name__
-            print(f"{key}: historical report retrieved (response shape: {keys})")
+            print(f"{key}: retrieved {len(station_reports)} report categories")
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError) as exc:
             detail = str(exc)
             if isinstance(exc, urllib.error.HTTPError):
