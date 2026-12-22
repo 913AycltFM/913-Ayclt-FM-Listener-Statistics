@@ -1,12 +1,12 @@
 # 91.3 Ayclt FM Listener Statistics
 
-A lightweight, responsive listener analytics dashboard for the four 91.3 Ayclt FM AzuraCast stations.
+A lightweight, responsive listener analytics dashboard for the four 91.3 Ayclt FM stations.
 
 **Live dashboard:** https://913aycltfm.github.io/913-ayclt-fm-listener-statistics/
 
 ## Stations monitored
 
-| Station | AzuraCast shortcode |
+| Station | Station shortcode |
 | --- | --- |
 | Main | `91.3_ayclt_fm` |
 | HD2 | `91.3_ayclt_fm_hd2` |
@@ -19,30 +19,30 @@ A lightweight, responsive listener analytics dashboard for the four 91.3 Ayclt F
 - Live count refreshes in the browser every second.
 - Listener activity chart with mouse and touch tooltips.
 - Today, 7-day, and 30-day chart ranges.
-- Daily station report with current listeners, peak, average, observations, and AzuraCast's reported unique value.
+- Daily station report with current listeners, peak, average, observations, and reported unique value.
 - Station Statistics reports: Best & Worst, Listeners By Time Period, Listening Time, Streams, Clients, Browsers, and Countries.
-- Per-station report views for Main, HD2, HD3, and HD4, sourced from AzuraCast's authenticated report endpoints.
+- Per-station report views for Main, HD2, HD3, and HD4, sourced from authenticated station report endpoints.
 - Station artwork and 91.3 Ayclt FM site icon.
 - Responsive layout for desktop, tablet, and mobile.
 - Central Time (America/Chicago) day boundaries for daily statistics.
 
 ## How data is collected
 
-The browser reads current listener counts from the public AzuraCast Now Playing endpoints:
+The browser reads current listener counts from the public station Now Playing endpoints:
 
 `https://radio.913aycltfm.com/api/nowplaying/{station_shortcode}`
 
-GitHub Actions runs the collector once per minute and saves timestamped snapshots in `data/metrics.json`. The browser's one-second refresh is independent of the collector: it reads live counts directly from AzuraCast, while historical charts and daily metrics use the saved snapshots and imported AzuraCast reports.
+GitHub Actions runs the collector once per minute and saves timestamped snapshots in `data/metrics.json`. The browser's one-second refresh is independent of the collector: it reads live counts directly from the station service, while historical charts and daily metrics use the saved snapshots and imported AzuraCast reports.
 
-GitHub's scheduled workflows can be delayed during busy periods. A one-minute schedule is therefore a target interval, not a guarantee of exact timing. The live dashboard can still refresh every second when AzuraCast is reachable.
+GitHub's scheduled workflows can be delayed during busy periods. A one-minute schedule is therefore a target interval, not a guarantee of exact timing. The live dashboard can still refresh every second when the station service is reachable.
 
 ## Metric definitions
 
-- **Live listeners:** current concurrent listener connections reported by AzuraCast.
+- **Live listeners:** current concurrent listener connections reported by the station service.
 - **Peak today:** highest combined concurrent-listener sample recorded for the selected day.
 - **Daily average:** arithmetic mean of the collected concurrent-listener samples.
 - **Listener observations:** sum of listener counts across collected samples. This is not a count of unique people or individual tune-ins.
-- **API unique:** the rolling unique count returned by AzuraCast. It is not interpreted as a calendar-day unique listener count.
+- **API unique:** the rolling unique count returned by the station service. It is not interpreted as a calendar-day unique listener count.
 
 Historical sample metrics reflect the snapshots that were successfully collected. Missing samples are not fabricated or interpolated.
 
@@ -56,16 +56,16 @@ Historical sample metrics reflect the snapshots that were successfully collected
 
 The collection workflow also deploys the static dashboard. Updates to the dashboard or collector on `main` trigger a deployment through the workflow.
 
-## Import older AzuraCast reports
+## Import historical station reports
 
-The separate **Import AzuraCast historical reports** workflow can retrieve historical overview/chart data still retained by the AzuraCast installation.
+The separate **Import historical station reports** workflow can retrieve historical overview/chart data still retained by the AzuraCast installation.
 
-1. Add an AzuraCast API token as the repository Actions secret `AZURACAST_API_KEY`. The token must have permission to access the station report endpoints.
+1. Add a station API token as the repository Actions secret `AZURACAST_API_KEY`. The token must have permission to access the station report endpoints.
 2. Open the repository's **Actions** tab.
-3. Select **Import AzuraCast historical reports**.
+3. Select **Import historical station reports**.
 4. Choose **Run workflow** on the `main` branch.
 
-The importer resolves each station ID from its public Now Playing response and requests the authenticated AzuraCast Station Statistics endpoints: `charts`, `best-and-worst`, `by-listening-time`, `by-stream`, `by-client`, `by-browser`, and `by-country` under `/api/station/{station_id}/reports/overview/`. Raw responses are saved to `data/historical_reports.json`, with endpoint-specific errors recorded separately. Client, browser, and country reports require AzuraCast Full Analytics. They are aggregate reports; this project does not store listener IP addresses, device identifiers, user agents, or individual listener locations. Reports are kept separate from collected snapshots and are not converted into invented one-minute samples. AzuraCast report endpoints are internal APIs, so availability and response formats can vary by installation/version. Reports can only provide data AzuraCast still retains.
+The importer resolves each station ID from its public Now Playing response and requests the authenticated station statistics endpoints: `charts`, `best-and-worst`, `by-listening-time`, `by-stream`, `by-client`, `by-browser`, and `by-country` under `/api/station/{station_id}/reports/overview/`. Raw responses are saved to `data/historical_reports.json`, with endpoint-specific errors recorded separately. Client, browser, and country reports require Full Analytics. They are aggregate reports; this project does not store listener IP addresses, device identifiers, user agents, or individual listener locations. Reports are kept separate from collected snapshots and are not converted into invented one-minute samples. Station report endpoints are internal APIs, so availability and response formats can vary by installation/version. Reports can only provide data AzuraCast still retains.
 
 ## Privacy and security
 
@@ -91,7 +91,7 @@ python collector.py
 
 Optional environment variables:
 
-- `AZURACAST_BASE_URL`: AzuraCast base URL. Defaults to `https://radio.913aycltfm.com`.
+- `AZURACAST_BASE_URL`: station service base URL. Defaults to `https://radio.913aycltfm.com`.
 
 ## Data retention
 
