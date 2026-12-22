@@ -20,6 +20,8 @@ A lightweight, responsive listener analytics dashboard for the four 91.3 Ayclt F
 - Listener activity chart with mouse and touch tooltips.
 - Today, 7-day, and 30-day chart ranges.
 - Daily station report with current listeners, peak, average, observations, and AzuraCast's reported unique value.
+- Station Statistics reports: Best & Worst, Listeners By Time Period, Listening Time, Streams, Clients, Browsers, and Countries.
+- Per-station report views for Main, HD2, HD3, and HD4, sourced from AzuraCast's authenticated report endpoints.
 - Station artwork and 91.3 Ayclt FM site icon.
 - Responsive layout for desktop, tablet, and mobile.
 - Central Time (America/Chicago) day boundaries for daily statistics.
@@ -63,11 +65,7 @@ The separate **Import AzuraCast historical reports** workflow can retrieve histo
 3. Select **Import AzuraCast historical reports**.
 4. Choose **Run workflow** on the `main` branch.
 
-The importer resolves each station ID from its public Now Playing response and requests:
-
-`/api/station/{station_id}/reports/overview/charts`
-
-Raw responses are saved to `data/historical_reports.json`. They are kept separate from collected snapshots and are not converted into invented one-minute samples. AzuraCast report endpoints are internal APIs, so availability and response formats can vary by installation/version. Reports can only provide data AzuraCast still retains.
+The importer resolves each station ID from its public Now Playing response and requests the authenticated AzuraCast Station Statistics endpoints: `charts`, `best-and-worst`, `by-listening-time`, `by-stream`, `by-client`, `by-browser`, and `by-country` under `/api/station/{station_id}/reports/overview/`. Raw responses are saved to `data/historical_reports.json`, with endpoint-specific errors recorded separately. Client, browser, and country reports require AzuraCast Full Analytics. They are aggregate reports; this project does not store listener IP addresses, device identifiers, user agents, or individual listener locations. Reports are kept separate from collected snapshots and are not converted into invented one-minute samples. AzuraCast report endpoints are internal APIs, so availability and response formats can vary by installation/version. Reports can only provide data AzuraCast still retains.
 
 ## Privacy and security
 
