@@ -98,7 +98,7 @@ async function refreshAll(){await Promise.all([loadHistory(),loadHistoricalRepor
 
 
 // Station Statistics reports imported securely by the GitHub Actions workflow.
-let activeStatsTab="streams";
+let activeStatsTab="best";
 const STAT_TABS=["best","period","time","streams","clients","browsers","countries"];
 const STAT_NAMES={main:"91.3 Ayclt FM",hd2:"91.3 Ayclt FM HD2",hd3:"91.3 Ayclt FM HD3",hd4:"91.3 Ayclt FM HD4"};
 function reportFor(key,name){const item=historicalReports?.stations?.[key];return item?.reports?.[name]??null}
