@@ -1,4 +1,4 @@
-name: Import AzuraCast historical reports
+name: Import historical station reports
 
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
         with:
           ref: main
 
-      - name: Retrieve historical AzuraCast reports
+      - name: Retrieve historical station reports
         env:
           AZURACAST_API_KEY: ${{ secrets.AZURACAST_API_KEY }}
           AZURACAST_BASE_URL: https://radio.913aycltfm.com
@@ -37,7 +37,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/historical_reports.json
           if ! git diff --cached --quiet; then
-            git commit -m "data: import AzuraCast historical listener reports"
+            git commit -m "data: import historical station reports"
             git pull --rebase origin main
             git push origin HEAD:main
           else
