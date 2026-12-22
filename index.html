@@ -96,22 +96,45 @@ let geoData=null,worldMaps={},worldGeoJson=null;
 function initWorldMaps(){
  if(!window.L){$("geoStatus").textContent="Map library unavailable";return;}
  $("stationMaps").innerHTML=KEYS.map((key,i)=>'<article class="station-map-card"><h3 class="station-map-head"><img src="'+LOGOS[key]+'" alt="">'+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+'<span class="station-map-count" id="mapCount-'+key+'">0 connections</span></h3><div class="station-map" id="map-'+key+'" role="img" aria-label="Approximate listener connection locations for '+escapeHtml(key)+'"></div><div class="station-country-list" id="countries-'+key+'"><span class="empty">Waiting for location data…</span></div></article>').join("");
- KEYS.forEach(key=>{const map=L.map("map-"+key,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:5}).setView([18,0],2);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:5,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);worldMaps[key]=map;});
- fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson").then(r=>{if(!r.ok)throw Error("World map data unavailable");return r.json()}).then(data=>{worldGeoJson=data;drawWorldMaps();setTimeout(()=>KEYS.forEach(k=>worldMaps[k]?.invalidateSize()),250);}).catch(e=>{$("geoStatus").textContent="World map boundaries unavailable";console.error(e)});
+ KEYS.forEach(key=>{
+  const map=L.map("map-"+key,{worldCopyJump:false,scrollWheelZoom:false,doubleClickZoom:false,minZoom:1,maxZoom:5,preferCanvas:true}).setView([18,0],2);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:5,updateWhenIdle:true,updateWhenZooming:false,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  map._markerLayer=L.layerGroup().addTo(map);
+  map._countryCounts=new Map();
+  worldMaps[key]=map;
+ });
+ fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson").then(r=>{if(!r.ok)throw Error("World map data unavailable");return r.json()}).then(data=>{
+  worldGeoJson=data;
+  KEYS.forEach((key,i)=>{
+   const map=worldMaps[key];if(!map)return;
+   const isoOf=p=>String(p["ISO3166-1-Alpha-2"]||p.ISO_A2||p.iso_a2||p.ISO2||"").toUpperCase();
+   const nameOf=p=>p.ADMIN||p.name||p.NAME||p.name_en||"";
+   map._countryLayer=L.geoJSON(worldGeoJson,{
+    renderer:L.canvas({padding:0.25}),
+    style:feature=>{const count=map._countryCounts.get(isoOf(feature.properties||{}))||0;const max=map._countryMax||1;return{color:"#657796",weight:.5,fillColor:COLORS[i],fillOpacity:count?Math.min(.85,.28+count/max*.55):.18};},
+    onEachFeature:(feature,layer)=>{const p=feature.properties||{};const code=isoOf(p);layer.bindTooltip(()=>{const count=map._countryCounts.get(code)||0;return escapeHtml(nameOf(p))+": "+count+" active connections";});}
+   }).addTo(map);
+  });
+  drawWorldMaps();
+  requestAnimationFrame(()=>KEYS.forEach(k=>worldMaps[k]?.invalidateSize({pan:false})));
+ }).catch(e=>{$("geoStatus").textContent="World map boundaries unavailable";console.error(e)});
 }
 function drawWorldMaps(){
  if(!worldGeoJson)return;
  const all=geoData?.listeners||[];
- const isoOf=p=>String(p["ISO3166-1-Alpha-2"]||p.ISO_A2||p.iso_a2||p.ISO2||"").toUpperCase();
- const nameOf=p=>p.ADMIN||p.name||p.NAME||p.name_en||"";
  KEYS.forEach((key,i)=>{
   const map=worldMaps[key];if(!map)return;
-  if(map._stationLayer)map.removeLayer(map._stationLayer);
   const listeners=all.filter(x=>x.station===key),counts=new Map();
   listeners.forEach(x=>{const code=String(x.country||"").trim().toUpperCase();if(code)counts.set(code,(counts.get(code)||0)+1);});
-  const max=Math.max(1,...counts.values());
-  map._stationLayer=L.geoJSON(worldGeoJson,{style:feature=>{const count=counts.get(isoOf(feature.properties||{}))||0;return{color:"#657796",weight:.5,fillColor:COLORS[i],fillOpacity:count?Math.min(.85,.28+count/max*.55):.18};},onEachFeature:(feature,layer)=>{const count=counts.get(isoOf(feature.properties||{}))||0;if(count)layer.bindTooltip(nameOf(feature.properties||{})+": "+count+" active connections");}}).addTo(map);
-  listeners.forEach(item=>{const lat=item.lat===null||item.lat===undefined?NaN:Number(item.lat),lon=item.lon===null||item.lon===undefined?NaN:Number(item.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))return;L.circleMarker([lat,lon],{radius:6,color:"#fff",weight:1.5,fillColor:COLORS[i],fillOpacity:.95}).bindTooltip("<strong>"+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+"</strong><br>AzuraCast GeoIP location · "+escapeHtml(item.country||"Unknown country")).addTo(map);});
+  map._countryCounts=counts;
+  map._countryMax=Math.max(1,...counts.values());
+  map._countryLayer?.setStyle(feature=>{const p=feature.properties||{};const code=String(p["ISO3166-1-Alpha-2"]||p.ISO_A2||p.iso_a2||p.ISO2||"").toUpperCase();const count=counts.get(code)||0;return{fillOpacity:count?Math.min(.85,.28+count/map._countryMax*.55):.18};});
+  map._markerLayer.clearLayers();
+  listeners.forEach(item=>{
+   const lat=item.lat===null||item.lat===undefined?NaN:Number(item.lat),lon=item.lon===null||item.lon===undefined?NaN:Number(item.lon);
+   if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+   L.circleMarker([lat,lon],{radius:6,color:"#fff",weight:1.5,fillColor:COLORS[i],fillOpacity:.95}).bindTooltip("<strong>"+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+"</strong><br>AzuraCast GeoIP location · "+escapeHtml(item.country||"Unknown country")).addTo(map._markerLayer);
+  });
   $("mapCount-"+key).textContent=n(listeners.length)+" connections";
   const countryNames=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(([code,count])=>'<span class="station-country">'+escapeHtml(code)+': '+n(count)+'</span>');
   $("countries-"+key).innerHTML=countryNames.join("")||'<span class="station-country">No country locations reported</span>';
