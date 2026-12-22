@@ -51,26 +51,24 @@ def fetch_station(key: str, config: dict) -> dict:
 
 
 def fetch_geo_data(station_records: dict, timestamp: str) -> dict:
-    """Read authenticated listener details, then persist country aggregates only.
+    """Publish one privacy-preserving map record per active listener connection.
 
-    Raw IP addresses, user agents, city names and precise coordinates are never
-    written to the repository or exposed to the public dashboard.
+    IP addresses and user agents are used only indirectly by AzuraCast's GeoIP
+    lookup. They are never copied into this repository. Coordinates, when
+    supplied by AzuraCast, are rounded to one decimal place.
     """
     result = {
-        "version": 1,
+        "version": 2,
         "updated_at": timestamp,
-        "source": "AzuraCast authenticated listeners API; country-level aggregates",
+        "source": "AzuraCast authenticated listeners API; per-connection approximate GeoIP",
         "status": "api_key_missing" if not API_KEY else "available",
-        "countries": [],
+        "listeners": [],
         "station_status": {},
     }
     if not API_KEY:
         return result
 
-    totals = defaultdict(int)
-    by_station = {key: defaultdict(int) for key in STATIONS}
     any_location = False
-
     for key, record in station_records.items():
         station_id = record.get("station_id")
         if station_id is None:
@@ -90,12 +88,28 @@ def fetch_geo_data(station_records: dict, timestamp: str) -> dict:
                 if not isinstance(listener, dict):
                     continue
                 location = listener.get("location") or {}
-                country = location.get("country") if isinstance(location, dict) else None
+                if not isinstance(location, dict):
+                    continue
+                country = location.get("country")
                 if not isinstance(country, str) or not country.strip():
                     continue
-                country = " ".join(country.split())
-                by_station[key][country] += 1
-                totals[country] += 1
+                # Support common GeoIP coordinate field names. Coordinates are
+                # rounded before publication; raw IP/session identifiers are omitted.
+                lat = location.get("latitude", location.get("lat"))
+                lon = location.get("longitude", location.get("lon", location.get("lng")))
+                try:
+                    lat = round(float(lat), 1) if lat is not None else None
+                    lon = round(float(lon), 1) if lon is not None else None
+                    if lat is not None and not -90 <= lat <= 90: lat = None
+                    if lon is not None and not -180 <= lon <= 180: lon = None
+                except (TypeError, ValueError):
+                    lat = lon = None
+                result["listeners"].append({
+                    "station": key,
+                    "country": " ".join(country.split()),
+                    "lat": lat,
+                    "lon": lon,
+                })
                 located += 1
                 any_location = True
             result["station_status"][key] = "ok" if located else "no_geolocated_listeners"
@@ -103,14 +117,6 @@ def fetch_geo_data(station_records: dict, timestamp: str) -> dict:
             result["station_status"][key] = "request_failed"
             print(f"WARNING geo {key}: {exc}", file=sys.stderr)
 
-    result["countries"] = [
-        {
-            "country": country,
-            "count": count,
-            "stations": {key: by_station[key].get(country, 0) for key in STATIONS},
-        }
-        for country, count in sorted(totals.items(), key=lambda item: (-item[1], item[0]))
-    ]
     if any_location:
         result["status"] = "available"
     elif any(value == "request_failed" for value in result["station_status"].values()):
@@ -118,7 +124,6 @@ def fetch_geo_data(station_records: dict, timestamp: str) -> dict:
     else:
         result["status"] = "no_location_data"
     return result
-
 
 def main() -> int:
     now = datetime.now(timezone.utc)
