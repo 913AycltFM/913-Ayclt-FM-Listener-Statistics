@@ -59,7 +59,7 @@ function daySamples(days){const end=today();let start=new Date();if(days!=="toda
 function historicalDailyTotals(){const totals={};for(const key of KEYS){const points=historicalReports?.stations?.[key]?.response?.daily?.metrics?.[0]?.data||[];for(const point of points){const date=new Date(point.x).toLocaleDateString("en-CA",{timeZone:"America/Chicago"});totals[date]=(totals[date]||0)+Number(point.y||0);}}return totals;}
 function aggregate(samples,key){const vals=samples.map(s=>s.stations?.[key]?.current).filter(v=>Number.isFinite(v));return{current:vals.length?vals[vals.length-1]:0,peak:vals.length?Math.max(...vals):0,avg:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0,observations:vals.reduce((a,b)=>a+b,0),unique:samples.length?Number(samples.at(-1).stations?.[key]?.unique)||0:0};}
 function drawChart(samples){
- const c=$("chart"),ctx=c.getContext("2d"),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;chartHitPoints=[];$("chartTooltip").style.display="none";
+ const c=$("chart"),ctx=c.getContext("2d"),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;chartHitPoints=[];
  c.width=rect.width*dpr;c.height=rect.height*dpr;ctx.scale(dpr,dpr);
  const w=rect.width,h=rect.height,p={l:36,r:10,t:12,b:27},range=$("range").value,grouped={};
  if(range==="today"){
