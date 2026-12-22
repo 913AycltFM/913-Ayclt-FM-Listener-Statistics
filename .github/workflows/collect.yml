@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "collector.py"
       - "data/historical_reports.json"
       - ".github/workflows/collect.yml"
   schedule:
