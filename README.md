@@ -11,7 +11,7 @@ A lightweight listener analytics dashboard for the four 91.3 Ayclt FM AzuraCast 
 
 ## What it measures
 
-The collector requests AzuraCast's public Now Playing API every five minutes and stores timestamped listener snapshots in `data/metrics.json`. The dashboard calculates daily peak concurrent listeners, average concurrent listeners, and listener observations from those samples.
+The collector requests AzuraCast's public Now Playing API every five minutes and stores timestamped listener snapshots in `data/metrics.json`. The dashboard calculates daily peak concurrent listeners, average concurrent listeners, and listener observations from those samples. It also requests authenticated listener details and publishes only aggregated country counts to `data/geo.json` for the world map.
 
 **Metric definitions:** listener observations are the sum of sampled concurrent-listener counts; they are not unique people or a count of individual tune-ins. Average concurrent listeners is calculated from the samples collected that day. The API's `unique` field is displayed separately as the API-reported rolling unique count and is not presented as a calendar-day unique total.
 
@@ -30,7 +30,7 @@ The collector uses the public endpoints:
 
 `https://radio.913aycltfm.com/api/nowplaying/{station_shortcode}`
 
-No API key is stored in the repository. If a station is private or the server later requires authentication, configure credentials as GitHub Actions secrets and update the collector before use. Do not commit API tokens.
+The public Now Playing endpoint provides counts but not listener locations. The world map uses the authenticated `/api/station/{id}/listeners` endpoint and AzuraCast's GeoLite-derived `location.country` field. Configure `AZURACAST_API_KEY` as a GitHub Actions repository secret; the key must have permission to view listener details for each station. Install/enable the GeoLite IP database in AzuraCast for country locations to be populated. The collector discards listener IPs and stores only country-level aggregate counts; it does not publish IP addresses, user agents, city names, or exact coordinates. If the API key is missing, permissions are insufficient, or GeoLite data is unavailable, the dashboard displays the corresponding map status instead of inventing locations. Never commit API tokens.
 
 ## Local preview
 
