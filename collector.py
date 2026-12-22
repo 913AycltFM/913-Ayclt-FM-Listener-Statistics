@@ -168,7 +168,7 @@ def main() -> int:
 
     geo = fetch_geo_data(sample["stations"], timestamp)
     GEO_FILE.write_text(json.dumps(geo, indent=2) + "\n", encoding="utf-8")
-    print(f"GeoIP map status: {geo['status']}; countries: {len(geo['countries'])}.")
+    print(f"GeoIP map status: {geo['status']}; listener records: {len(geo.get('listeners', []))}.")
     print(f"Saved {len(sample['stations'])} station records; retained {len(retained)} samples.")
     return 0
 
