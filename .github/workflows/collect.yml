@@ -32,6 +32,17 @@ jobs:
         with:
           ref: main
 
+      - name: Validate Python and dashboard JavaScript
+        run: |
+          python -m py_compile collector.py import_historical.py
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("index.html").read_text(encoding="utf-8")
+          script = source.split("<script>", 1)[1].split("</script>", 1)[0]
+          Path("/tmp/listener-dashboard.js").write_text(script, encoding="utf-8")
+          PY
+          node --check /tmp/listener-dashboard.js
+
       - name: Collect AzuraCast listener snapshots
         env:
           AZURACAST_API_KEY: ${{ secrets.AZURACAST_API_KEY }}
