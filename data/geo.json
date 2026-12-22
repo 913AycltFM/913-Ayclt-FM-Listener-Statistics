@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-22T05:08:57Z",
+  "source": "AzuraCast authenticated listeners API; country-level aggregates",
+  "status": "available",
+  "countries": [
+    {
+      "country": "US",
+      "count": 8,
+      "stations": {
+        "main": 3,
+        "hd2": 2,
+        "hd3": 2,
+        "hd4": 1
+      }
+    },
+    {
+      "country": "CA",
+      "count": 1,
+      "stations": {
+        "main": 0,
+        "hd2": 0,
+        "hd3": 0,
+        "hd4": 1
+      }
+    },
+    {
+      "country": "ES",
+      "count": 1,
+      "stations": {
+        "main": 1,
+        "hd2": 0,
+        "hd3": 0,
+        "hd4": 0
+      }
+    }
+  ],
+  "station_status": {
+    "main": "ok",
+    "hd2": "ok",
+    "hd3": "ok",
+    "hd4": "ok"
+  }
+}
