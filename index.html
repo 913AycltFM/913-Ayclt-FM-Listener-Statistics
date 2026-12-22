@@ -92,7 +92,7 @@ async function loadHistoricalReports(){try{const res=await fetch("data/historica
 async function loadLive(){const status=$("status");try{const results=await Promise.all(KEYS.map(async key=>{const res=await fetch(API+SHORTCODES[key]+"?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error(key+" HTTP "+res.status);const data=await res.json();const listeners=data.listeners||{};return [key,{current:Math.max(0,Number(listeners.current)||0),unique:Math.max(0,Number(listeners.unique)||0),name:data.station?.name||db.stations?.[key]?.name||key.toUpperCase()}]}));liveNow=Object.fromEntries(results);liveUpdated=new Date();render();status.innerHTML='<i class="dot"></i>LIVE · updated '+liveUpdated.toLocaleTimeString()}catch(e){status.innerHTML='<i class="dot" style="background:#ff9baf"></i>Live connection issue';console.error("Live AzuraCast update failed:",e);render()}}
 async function refreshAll(){await Promise.all([loadHistory(),loadHistoricalReports(),loadLive(),loadGeo()])}
 
-let geoData=null,worldMaps={},worldGeoJson=null;
+let geoData=null,geoRenderedAt=null,worldMaps={},worldGeoJson=null;
 function initWorldMaps(){
  if(!window.L){$("geoStatus").textContent="Map library unavailable";return;}
  $("stationMaps").innerHTML=KEYS.map((key,i)=>'<article class="station-map-card"><h3 class="station-map-head"><img src="'+LOGOS[key]+'" alt="">'+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+'<span class="station-map-count" id="mapCount-'+key+'">0 connections</span></h3><div class="station-map" id="map-'+key+'" role="img" aria-label="Approximate listener connection locations for '+escapeHtml(key)+'"></div><div class="station-country-list" id="countries-'+key+'"><span class="empty">Waiting for location data…</span></div></article>').join("");
@@ -148,8 +148,8 @@ function renderGeo(){
  drawWorldMaps();
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-async function loadGeo(){try{const res=await fetch("data/geo.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("Geo data HTTP "+res.status);geoData=await res.json();renderGeo();}catch(e){console.error("Listener geolocation unavailable:",e);$("geoStatus").textContent="Waiting for first geolocation collection";}}
+async function loadGeo(){try{const res=await fetch("data/geo.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("Geo data HTTP "+res.status);const next=await res.json();const changed=next.updated_at!==geoRenderedAt;geoData=next;if(changed){geoRenderedAt=next.updated_at;renderGeo();}else{$("geoStatus").textContent="AzuraCast GeoIP · checking every 5 seconds · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently");}}catch(e){console.error("Listener geolocation unavailable:",e);$("geoStatus").textContent="Waiting for first geolocation collection";}}
 
-$("refresh").addEventListener("click",refreshAll);$("range").addEventListener("change",render);window.addEventListener("resize",render);initWorldMaps();refreshAll();setInterval(loadLive,1000);setInterval(loadHistory,60000);setInterval(loadHistoricalReports,600000);setInterval(loadGeo,60000);
+$("refresh").addEventListener("click",refreshAll);$("range").addEventListener("change",render);window.addEventListener("resize",render);initWorldMaps();refreshAll();setInterval(loadLive,1000);setInterval(loadHistory,60000);setInterval(loadHistoricalReports,600000);setInterval(loadGeo,5000);
 </script>
 </body></html>
