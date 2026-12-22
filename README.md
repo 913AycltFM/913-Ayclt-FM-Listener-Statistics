@@ -1,55 +1,117 @@
 # 91.3 Ayclt FM Listener Statistics
 
-A lightweight listener analytics dashboard for the four 91.3 Ayclt FM AzuraCast stations.
+A lightweight, responsive listener analytics dashboard for the four 91.3 Ayclt FM AzuraCast stations.
 
-## Stations
+**Live dashboard:** https://913aycltfm.github.io/913-ayclt-fm-listener-statistics/
 
-- Main — `91.3_ayclt_fm`
-- HD2 — `91.3_ayclt_fm_hd2`
-- HD3 — `91.3_ayclt_fm_hd3`
-- HD4 — `91.3_ayclt_fm_hd4`
+## Stations monitored
 
-## What it measures
+| Station | AzuraCast shortcode |
+| --- | --- |
+| Main | `91.3_ayclt_fm` |
+| HD2 | `91.3_ayclt_fm_hd2` |
+| HD3 | `91.3_ayclt_fm_hd3` |
+| HD4 | `91.3_ayclt_fm_hd4` |
 
-The collector requests AzuraCast's public Now Playing API every five minutes and stores timestamped listener snapshots in `data/metrics.json`. The dashboard calculates daily peak concurrent listeners, average concurrent listeners, and listener observations from those samples. It also requests authenticated listener details and stores one privacy-reduced record per active listener connection in `data/geo.json`: station key, country code, and latitude/longitude rounded to one decimal place when AzuraCast supplies them.
+## Dashboard features
 
-**Metric definitions:** listener observations are the sum of sampled concurrent-listener counts; they are not unique people or a count of individual tune-ins. Average concurrent listeners is calculated from the samples collected that day. The API's `unique` field is displayed separately as the API-reported rolling unique count and is not presented as a calendar-day unique total.
+- Live listener counts for each station and a combined total.
+- Live count refreshes in the browser every second.
+- Listener activity chart with mouse and touch tooltips.
+- Today, 7-day, and 30-day chart ranges.
+- Daily station report with current listeners, peak, average, observations, and AzuraCast's reported unique value.
+- Station artwork and 91.3 Ayclt FM site icon.
+- Responsive layout for desktop, tablet, and mobile.
+- Central Time (America/Chicago) day boundaries for daily statistics.
 
-## Setup
+## How data is collected
 
-1. Enable GitHub Pages for this repository using **GitHub Actions** as the build/deployment source (Settings → Pages → Build and deployment → Source).
-2. Ensure Actions are enabled (Settings → Actions → General).
-3. Run **Collect listener statistics** once from the Actions tab, or wait for the scheduled run.
-4. Open the published Pages URL.
-
-The workflow runs every five minutes. GitHub Actions scheduled jobs can be delayed during busy periods, so sample intervals are not guaranteed to be exact. The first deployment may take a few minutes.
-
-## API and privacy
-
-The collector uses the public endpoints:
+The browser reads current listener counts from the public AzuraCast Now Playing endpoints:
 
 `https://radio.913aycltfm.com/api/nowplaying/{station_shortcode}`
 
-The public Now Playing endpoint provides counts but not listener locations. The world map uses the authenticated `/api/station/{id}/listeners` endpoint and AzuraCast's GeoLite-derived location fields. It draws one marker for each returned active connection only when AzuraCast supplies valid latitude and longitude. Coordinates are rounded to one decimal place before being committed, so nearby connections may share a marker location; they are approximate IP-based estimates, not GPS or exact device positions. Connections without coordinates still contribute to country counts. The collector does not publish IP addresses, user agents, city names, or session/device identifiers. Configure `AZURACAST_API_KEY` as a GitHub Actions repository secret; the key must have permission to view listener details for each station. Install/enable the GeoLite IP database in AzuraCast for country locations to be populated. If the API key is missing, permissions are insufficient, or GeoLite data is unavailable, the dashboard displays the corresponding map status instead of inventing locations. Never commit API tokens.
+GitHub Actions runs the collector once per minute and saves timestamped snapshots in `data/metrics.json`. The browser's one-second refresh is independent of the collector: it reads live counts directly from AzuraCast, while historical charts and daily metrics use the saved snapshots and imported AzuraCast reports.
 
-## Local preview
+GitHub's scheduled workflows can be delayed during busy periods. A one-minute schedule is therefore a target interval, not a guarantee of exact timing. The live dashboard can still refresh every second when AzuraCast is reachable.
 
-Run `python -m http.server 8080` from the repository root and visit `http://localhost:8080`.
+## Metric definitions
 
-## Data retention
+- **Live listeners:** current concurrent listener connections reported by AzuraCast.
+- **Peak today:** highest combined concurrent-listener sample recorded for the selected day.
+- **Daily average:** arithmetic mean of the collected concurrent-listener samples.
+- **Listener observations:** sum of listener counts across collected samples. This is not a count of unique people or individual tune-ins.
+- **API unique:** the rolling unique count returned by AzuraCast. It is not interpreted as a calendar-day unique listener count.
 
-The workflow keeps up to the most recent 30 days of listener samples in the JSON history file. Older samples are removed during the next successful collection. Each successful run commits updated data to `main` and publishes the dashboard.
+Historical sample metrics reflect the snapshots that were successfully collected. Missing samples are not fabricated or interpolated.
+
+## GitHub Pages setup
+
+1. Open the repository's **Settings → Pages**.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Ensure GitHub Actions are enabled under **Settings → Actions → General**.
+4. Run **Collect listener statistics** from the **Actions** tab, or wait for the scheduled run.
+5. Open the dashboard link above after the Pages deployment completes.
+
+The collection workflow also deploys the static dashboard. Updates to the dashboard or collector on `main` trigger a deployment through the workflow.
 
 ## Import older AzuraCast reports
 
-A separate **Import AzuraCast historical reports** workflow can retrieve the historical chart report available from your AzuraCast installation:
+The separate **Import AzuraCast historical reports** workflow can retrieve historical overview/chart data still retained by the AzuraCast installation.
 
-1. Confirm the repository secret `AZURACAST_API_KEY` is set under Settings → Secrets and variables → Actions.
+1. Add an AzuraCast API token as the repository Actions secret `AZURACAST_API_KEY`. The token must have permission to access the station report endpoints.
 2. Open the repository's **Actions** tab.
 3. Select **Import AzuraCast historical reports**.
 4. Choose **Run workflow** on the `main` branch.
 
-The importer resolves each station's AzuraCast station ID from its public Now Playing response, then requests the authenticated `/api/station/{id}/reports/overview/charts` report. It stores the original responses in `data/historical_reports.json` and never converts report aggregates into fabricated five-minute samples.
+The importer resolves each station ID from its public Now Playing response and requests:
 
-AzuraCast identifies these report endpoints as internal APIs, so availability and response formats can vary by installation/version. The first import is a compatibility check: review the workflow log for each station's response shape. The raw report data is preserved separately from the five-minute sample history. Reports can only provide data AzuraCast still retains; they cannot recreate historical snapshots that were never recorded.
+`/api/station/{station_id}/reports/overview/charts`
 
+Raw responses are saved to `data/historical_reports.json`. They are kept separate from collected snapshots and are not converted into invented one-minute samples. AzuraCast report endpoints are internal APIs, so availability and response formats can vary by installation/version. Reports can only provide data AzuraCast still retains.
+
+## Privacy and security
+
+The live public Now Playing API provides aggregate counts. This project does not request, collect, or publish listener IP addresses, GPS coordinates, device identifiers, user agents, or individual listener locations. The former map/location collection has been removed.
+
+The optional historical-report importer uses `AZURACAST_API_KEY` only as a GitHub Actions secret. Never commit API tokens to the repository. The regular public-count collector does not require an API key.
+
+## Local preview
+
+The dashboard is a static page. From the repository root, run:
+
+```bash
+python -m http.server 8080
+```
+
+Then open http://localhost:8080.
+
+The collector uses only the Python standard library:
+
+```bash
+python collector.py
+```
+
+Optional environment variables:
+
+- `AZURACAST_BASE_URL`: AzuraCast base URL. Defaults to `https://radio.913aycltfm.com`.
+
+## Data retention
+
+The collector retains up to 30 days of timestamped samples in `data/metrics.json`. Older or malformed timestamp entries are skipped during retention cleanup. Each successful collection commits updated metrics to `main`, then the workflow publishes the dashboard.
+
+## Repository structure
+
+```text
+.
+├── .github/workflows/
+│   ├── collect.yml
+│   └── import-history.yml
+├── data/
+│   ├── historical_reports.json
+│   └── metrics.json
+├── index.html
+├── collector.py
+├── import_historical.py
+├── requirements.txt
+└── README.md
+```
