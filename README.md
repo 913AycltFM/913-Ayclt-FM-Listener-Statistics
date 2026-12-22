@@ -2,7 +2,7 @@
 
 A lightweight, responsive listener analytics dashboard for the four 91.3 Ayclt FM stations.
 
-**Live dashboard:** https://913aycltfm.github.io/913-ayclt-fm-listener-statistics/
+**Live dashboard:** https://913aycltfm.github.io/913-Ayclt-FM-Listener-Statistics/
 
 ## Stations monitored
 
