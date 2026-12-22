@@ -24,7 +24,7 @@
 
 <main>
  <header class="top" id="overview"><div class="headingbrand"><img class="site-logo" src="https://radio.913aycltfm.com/static/uploads/91.3_ayclt_fm/album_art.1794485401.png" alt="91.3 Ayclt FM logo"><div><div class="eyebrow">Broadcast Performance For 91.3 Ayclt FM</div><h1>Listener Overview</h1><div class="sub">Your stations, in real time and over time.</div></div></div><div class="actions"><span class="status" id="status"><i class="dot"></i>Connecting</span><button id="refresh">↻ Refresh</button></div></header>
- <section class="listening-now" aria-live="polite" aria-label="Current total listeners"><div class="listening-now-copy"><div class="listening-now-label">Listening right now</div><p>People Tuned In Across 91.3 Ayclt FM, 91.3 Ayclt FM HD2, 91.3 Ayclt FM HD3 and 91.3 Ayclt FM HD4.</p></div><div><div class="listening-now-count" id="brandLive">—</div><div class="listening-now-unit">LIVE LISTENERS</div></div></section>
+ <section class="listening-now" aria-live="polite" aria-label="Current total listeners"><div class="listening-now-copy"><div class="listening-now-label">Listening right now</div><p>Active listener connections across Main, HD2, HD3 and HD4.</p></div><div><div class="listening-now-count" id="brandLive">—</div><div class="listening-now-unit">LIVE CONNECTIONS</div></div></section>
  <section class="cards">
   <article class="card"><div class="cardtop">Live Listeners <span class="cardicon">◉</span></div><div class="metric" id="live">—</div><div class="hint">Across all stations right now</div></article>
   <article class="card"><div class="cardtop">Today's peak <span class="cardicon">⌁</span></div><div class="metric" id="peak">—</div><div class="hint">Highest concurrent sample today</div></article>
@@ -95,7 +95,7 @@ async function refreshAll(){await Promise.all([loadHistory(),loadHistoricalRepor
 let geoData=null,worldMaps={},worldGeoJson=null;
 function initWorldMaps(){
  if(!window.L){$("geoStatus").textContent="Map library unavailable";return;}
- $("stationMaps").innerHTML=KEYS.map((key,i)=>'<article class="station-map-card"><h3 class="station-map-head"><img src="'+LOGOS[key]+'" alt="">'+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+'<span class="station-map-count" id="mapCount-'+key+'">0 connections</span></h3><div class="station-map" id="map-'+key+'" role="img" aria-label="Listener locations for '+escapeHtml(key)+'"></div><div class="station-country-list" id="countries-'+key+'"><span class="empty">Waiting for location data…</span></div></article>').join("");
+ $("stationMaps").innerHTML=KEYS.map((key,i)=>'<article class="station-map-card"><h3 class="station-map-head"><img src="'+LOGOS[key]+'" alt="">'+escapeHtml(db.stations?.[key]?.name||key.toUpperCase())+'<span class="station-map-count" id="mapCount-'+key+'">0 connections</span></h3><div class="station-map" id="map-'+key+'" role="img" aria-label="Approximate listener connection locations for '+escapeHtml(key)+'"></div><div class="station-country-list" id="countries-'+key+'"><span class="empty">Waiting for location data…</span></div></article>').join("");
  KEYS.forEach(key=>{const map=L.map("map-"+key,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:5}).setView([18,0],2);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:5,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);worldMaps[key]=map;});
  fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson").then(r=>{if(!r.ok)throw Error("World map data unavailable");return r.json()}).then(data=>{worldGeoJson=data;drawWorldMaps();setTimeout(()=>KEYS.forEach(k=>worldMaps[k]?.invalidateSize()),250);}).catch(e=>{$("geoStatus").textContent="World map boundaries unavailable";console.error(e)});
 }
@@ -120,7 +120,7 @@ function drawWorldMaps(){
 function renderGeo(){
  const status=$("geoStatus");
  if(!geoData){status.textContent="Geolocation data unavailable";return;}
- const messages={api_key_missing:"Add AZURACAST_API_KEY to GitHub Actions secrets.",no_location_data:"No country locations returned. Check GeoLite IP geolocation in AzuraCast.",request_failed:"Listener location API failed. Check API-key permissions and listener privacy settings.",available:"AzuraCast GeoIP · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently")};
+ const messages={partial:"Some stations could not be refreshed; showing available station locations. · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently"),api_key_missing:"Add AZURACAST_API_KEY to GitHub Actions secrets.",no_location_data:"No country locations returned. Check GeoLite IP geolocation in AzuraCast.",request_failed:"Listener location API failed. Check API-key permissions and listener privacy settings.",available:"AzuraCast GeoIP · updated "+(geoData.updated_at?new Date(geoData.updated_at).toLocaleString():"recently")};
  status.textContent=messages[geoData.status]||"Map data status: "+geoData.status;
  drawWorldMaps();
 }
